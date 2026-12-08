@@ -1,0 +1,66 @@
+{
+  "article_date": "2026-12-08",
+  "purpose": "Provenance for a retrospective blog post. Hashes refer to preserved private source records, not to a complete public reproducibility package.",
+  "sources": [
+    {
+      "source": "blog-draft.md",
+      "bytes": 48943,
+      "sha256": "226e0120663b830b9b7384dabd4a6ad90ec2cd75935dbdb73f0b31a4247d43fb"
+    },
+    {
+      "source": "evidence/qwen-archive/comparison/comparison.csv",
+      "bytes": 10113,
+      "sha256": "fd6611c81a1c8137d47a249bb2e7fe9a29c67069109fbba11c0485432c5ea35d"
+    },
+    {
+      "source": "corridor-blog/evidence/2026-12-03-structured50/summary.json",
+      "bytes": 8023,
+      "sha256": "6105098c402325ed4e32c146c52c5dbe993aec7e2b900c52a80daa630028226e"
+    },
+    {
+      "source": "corridor-blog/evidence/2026-12-01-coordination/validation-summary.json",
+      "bytes": 2477,
+      "sha256": "3a52bd617f4e357bbc09dbe776086f0f89efb8236399dce66c1900466537598d"
+    },
+    {
+      "source": "corridor-blog/evidence/2026-12-01-coordination/influence-summary.json",
+      "bytes": 3112,
+      "sha256": "4e65026419d05ce16c0e460e84252edf640f9d5b3f8fecc78780b67b4b17504f"
+    },
+    {
+      "source": "corridor-blog/evidence/2026-12-05-whiteboard/final-summary.json",
+      "bytes": 3037,
+      "sha256": "acf0d072c68ab0c1387fe5630f29cd82c812d4836e518631f8afa946f6ce1d96"
+    },
+    {
+      "source": "corridor-blog/evidence/2026-12-05-whiteboard/epoch10-silence-crosscheck.json",
+      "bytes": 4351,
+      "sha256": "69e57ce8d48bd984cb47103b162da6ed04f5c03bfe07bd947cad6b9f7d9c9bb9"
+    },
+    {
+      "source": "corridor-blog/evidence/2026-12-06-v2-road500-2x/summary.json",
+      "bytes": 1514,
+      "sha256": "3b00874385f05c0bee54a859efdb4ff5bb0088e7f7cd4b04fae653c465c0beb1"
+    },
+    {
+      "source": "corridor-blog/evidence/2026-12-06-v2-profile/summary.json",
+      "bytes": 4353,
+      "sha256": "f10571ae3a4c22e77b669bd64b4c6a40fe88670dcb6036838cb13c13477883d8"
+    },
+    {
+      "source": "corridor-blog/evidence/2026-12-06-corridor-baselines/comparison.json",
+      "bytes": 44999,
+      "sha256": "ccdcdba97a64709826f0a4f24de8cb11ed13442303f52ddc02bae5ebc420f2a7"
+    },
+    {
+      "source": "corridor-blog/evidence/2026-12-06-corridor-ppo/comparison.json",
+      "bytes": 1492,
+      "sha256": "18eee87b1c72627b106b4f47e7eacba6b540a81243c6d7692a3eac7c9a71da57"
+    },
+    {
+      "source": "corridor-blog/blog-draft.md",
+      "bytes": 91325,
+      "sha256": "7cd997dc5f256c63bc6642c42a91fd775dd1ed0fcca9000623d0796f7c47b644"
+    }
+  ]
+}

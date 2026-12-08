@@ -1,7 +1,21 @@
-# Hello World
+# Alok Kothari — research notes
 
-A simple website for Alok, hosted with GitHub Pages.
+Public site: https://ak-ws.github.io/
 
-Website: https://ak-ws.github.io
+GitHub Pages publishes static files from the main branch, repository root.
+Article Markdown and public companion data are under posts/. Generated HTML is
+committed, so publishing requires no server or build service.
 
-Publish from the `main` branch and the repository root (`/`).
+To rebuild locally:
+
+```sh
+python3 -m venv .venv
+.venv/bin/pip install -r requirements.txt
+.venv/bin/python scripts/plot_traffic.py
+.venv/bin/python scripts/build.py
+python3 -m http.server 8765
+```
+
+The traffic article is a retrospective synthesis of preserved experiment records.
+Public CSVs, selected numerical summaries and hashes accompany it. Private cloud
+controls, authentication, checkpoints and raw research archives are not published.

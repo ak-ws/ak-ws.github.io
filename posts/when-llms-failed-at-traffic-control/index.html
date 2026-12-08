@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>I tried teaching language models to coordinate traffic. The simple baselines won. · Alok Kothari</title><meta name="description" content="A negative result from multi-agent traffic control: PPO, GRPO, whiteboards, and why simple baselines kept winning."><meta name="theme-color" content="#faf9f5"><link rel="canonical" href="https://ak-ws.github.io/posts/when-llms-failed-at-traffic-control/"><link rel="stylesheet" href="/assets/site.css"><meta property="og:type" content="article"><meta property="og:title" content="I tried teaching language models to coordinate traffic. The simple baselines won."><meta property="og:description" content="A negative result from multi-agent traffic control: PPO, GRPO, whiteboards, and why simple baselines kept winning."><meta property="og:url" content="https://ak-ws.github.io/posts/when-llms-failed-at-traffic-control/"><meta property="og:image" content="https://ak-ws.github.io/posts/when-llms-failed-at-traffic-control/figures/early-comparison.png"><meta name="twitter:card" content="summary_large_image"></head><body><a class="skip" href="#main">Skip to content</a><div class="shell"><nav class="nav" aria-label="Main"><a class="name" href="/">Alok Kothari</a><div class="links"><a href="/">Notes</a><a href="https://github.com/ak-ws">GitHub</a></div></nav></div><main class="shell" id="main"><header class="article-header"><p class="kicker">Field notes / multi-agent reinforcement learning</p><h1>I tried teaching language models to coordinate traffic. The simple baselines won.</h1><div class="meta"><span>Alok Kothari</span><span><time datetime="2026-12-08">December 8, 2026</time></span><span>11 min read</span></div></header><div class="article-layout"><article class="article"><p>The appealing version of this project was easy to imagine: a small city, one language-model agent at each traffic light, and messages passing between neighbors. An intersection sees a queue building, warns the next intersection, and the two make room for the approaching traffic. Reinforcement learning turns those conversations into better coordination.</p>
+<p>The result was less appealing. In our clearest early comparison, a small Qwen model trained with PPO or GRPO completed <strong>13.4 trips per episode</strong>. An untuned fixed-time controller completed <strong>17.0</strong>. The learned policies produced the same traffic outcomes as an always-HOLD diagnostic.</p>
+<p>We tried more training, a larger Qwen checkpoint, structured messages without free text, a public whiteboard, mandatory status broadcasts, daily traffic patterns, and finally a literal two-way road. The experiments taught us a lot about evaluation. They did not establish that LLM communication improved traffic control.</p>
+<p>This is a record of that negative result—and of several ways we initially made it too easy to mistake activity for progress.</p>
+<h2 id="what-the-agents-actually-controlled">What the agents actually controlled</h2>
+<p>The first brief described nine intersections. The learning experiments reported here used <strong>four intersections in a 2×2 SUMO network</strong>. <a href="https://eclipse.dev/sumo/docs/index.html">SUMO</a> provided the traffic simulation; the models selected signal requests rather than driving the cars.</p>
+<p>Four logical agents shared one Qwen model and one trainable LoRA adapter. They had different local observations: incoming vehicle counts, queues, waiting information, their current signal phase, and recent history. Shared weights did not mean shared access to the city.</p>
+<p>In the original learning setup, an episode targeted 60 simulated seconds in 60 wall-clock seconds, with 0.2-second physics steps. Each agent decided every five seconds: twelve rounds, or 48 scheduled agent decisions per episode. The signal action was deliberately small:</p>
+<ul>
+<li><strong>HOLD:</strong> keep the current permitted signal service.</li>
+<li><strong>SWITCH:</strong> request the other direction, subject to minimum times and clearance phases.</li>
+</ul>
+<p>The safety controller enforced legal transitions. An agent could not generate an arbitrary SUMO command or turn conflicting movements green.</p>
+<p>Communication initially meant one private neighbor message per round. Structured fields identified the request, direction and severity; the hybrid version also generated up to 30 tokens of English. A message arrived in the next decision round. It could advise another agent, but could not change that agent's signal directly.</p>
+<p>Later experiments changed the model, communication protocol and execution timing. Some ran offline, pausing simulated time during inference. Those runs should not be described as passing the original real-time deadline.</p>
+<h2 id="what-we-rewarded-and-what-we-measured">What we rewarded—and what we measured</h2>
+<p>For the four-intersection experiments, the shared five-second reward became:</p>
+<pre><code class="language-text">reward = completed trips − 0.001 × intersection crossing vehicle-seconds
+</code></pre>
+<p>A separate timer tracked each vehicle's approach to, and passage through, each intersection. It accumulated time while a car moved, slowed down, or stopped. At every 0.2-second step, ten active timers contributed two vehicle-seconds. Crossing another intersection created another measurement. Unfinished timers had already contributed their elapsed time when the episode ended.</p>
+<p>This quantity is <strong>not just waiting at a red light</strong>. It includes moving along the measured approach. Nor is it average completed-trip travel time.</p>
+<p>Completed trips remained the primary outcome. Lower accumulated crossing time could be misleading: keep cars from entering and fewer of them accumulate time inside the network. Later variants also accounted for waiting to enter. We therefore retained entry backlog, unfinished trips and completed trips alongside crossing time.</p>
+<p>The coefficient was a design choice. In this reward, one completed trip offsets 1,000 crossing vehicle-seconds. We did not establish that this was the best trade-off.</p>
+<h2 id="the-first-serious-comparison-a-timer-beat-both-learned-checkpoints">The first serious comparison: a timer beat both learned checkpoints</h2>
+<p>We replayed ten fixed traffic scenarios under the same demand schedules and signal-safety constraints. A scenario fixed planned departures, origins, destinations and routes. It did <strong>not</strong> fix signal-crossing times or arrival outcomes; those depended on the controller and simulation.</p>
+<div class="table-wrap" role="region" aria-label="Experiment results" tabindex="0"><table>
+<thead>
+<tr>
+<th>Controller</th>
+<th style="text-align:right">Mean completed trips</th>
+<th style="text-align:right">Mean crossing vehicle-seconds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fixed-time</td>
+<td style="text-align:right">17.0</td>
+<td style="text-align:right">1,795.22</td>
+</tr>
+<tr>
+<td>Longest-queue-first</td>
+<td style="text-align:right">14.7</td>
+<td style="text-align:right">1,821.40</td>
+</tr>
+<tr>
+<td>Always HOLD</td>
+<td style="text-align:right">13.4</td>
+<td style="text-align:right">1,826.74</td>
+</tr>
+<tr>
+<td>Qwen3-0.6B, GRPO, 20 epochs</td>
+<td style="text-align:right">13.4</td>
+<td style="text-align:right">1,826.74</td>
+</tr>
+<tr>
+<td>Qwen3-0.6B, PPO, 40 epochs</td>
+<td style="text-align:right">13.4</td>
+<td style="text-align:right">1,826.74</td>
+</tr>
+</tbody>
+</table></div>
+<p>The fixed-time comparator requested a switch after fifteen seconds of green, subject to the same scheduling and clearance constraints. It was not an optimized city signal plan. Longest-queue-first switched when the opposing stopped queue was strictly larger. Always-HOLD was a diagnostic, not a useful city-wide objective.</p>
+<p><img src="figures/early-comparison.svg" alt="Mean completed trips across the same ten scenarios; fixed time 17.0, longest queue 14.7, and both learned checkpoints and always-HOLD 13.4." /></p>
+<p>The two trained checkpoints matched always-HOLD <strong>in every scenario</strong> on both reported traffic metrics. An earlier GRPO checkpoint audit also explicitly found HOLD on all 480 signal decisions, without inference-deadline misses. Flat evaluation curves were not proof that the simulator had predetermined the outcomes; unchanged effective control could explain them.</p>
+<p>Fixed-time completed 3.6 more trips on average than either final checkpoint. That is a result about these checkpoints and scenarios, not a fair algorithm-wide ranking of PPO against GRPO: their training budgets and settings differed.</p>
+<p>There is another qualification. We repeatedly inspected the first three scenarios while developing the system, then expanded to ten. They became <strong>validation scenarios</strong>, not a pristine final test set.</p>
+<p><a href="data/early-comparison.csv">Download the per-scenario results</a>.</p>
+<h2 id="more-epochs-were-not-a-remedy">More epochs were not a remedy</h2>
+<p>A later structured-only run used the larger Qwen3.8-27B-FP8 checkpoint with LoRA. It completed fifty PPO epochs: 25 updates, each with four fresh training episodes and two passes over the collected experience. That is 100 training episodes—not fifty independent traffic days and not fifty optimizer steps.</p>
+<p>We evaluated the same ten validation scenarios before training and after every two epochs.</p>
+<div class="table-wrap" role="region" aria-label="Experiment results" tabindex="0"><table>
+<thead>
+<tr>
+<th>Checkpoint</th>
+<th style="text-align:right">Mean completed trips</th>
+<th style="text-align:right">Mean crossing vehicle-seconds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Initial policy, epoch 0</td>
+<td style="text-align:right">13.1</td>
+<td style="text-align:right">1,891.72</td>
+</tr>
+<tr>
+<td>Best by validation trips, epoch 16</td>
+<td style="text-align:right">14.1</td>
+<td style="text-align:right">1,839.34</td>
+</tr>
+<tr>
+<td>Final policy, epoch 50</td>
+<td style="text-align:right">11.9</td>
+<td style="text-align:right">1,901.44</td>
+</tr>
+<tr>
+<td>Historical fixed-time reference</td>
+<td style="text-align:right">17.0</td>
+<td style="text-align:right">1,795.22</td>
+</tr>
+</tbody>
+</table></div>
+<p><img src="figures/fifty-epochs.svg" alt="Validation completed trips fluctuate across fifty PPO epochs, staying below the fixed-time reference of seventeen trips." /></p>
+<p>The adapter weights changed, the checkpoint reloaded, and the run completed. The final policy nevertheless performed worse than its own starting point. Even the best checkpoint selected using these validation results remained below fixed-time control.</p>
+<p>This was one training run, not a multi-seed study. It does answer the narrower suggestion that simply training this configuration longer would necessarily solve the problem: it did not.</p>
+<p><a href="data/fifty-epochs.csv">Download the complete validation curve</a>.</p>
+<h2 id="messages-could-change-a-decision-without-improving-traffic">Messages could change a decision without improving traffic</h2>
+<p>Watching readable messages on a dashboard made cooperation look plausible. We needed to ask a more specific question: <strong>did the recipient's choice depend on the message?</strong></p>
+<p>In an epoch-ten hybrid evaluation, agents sent 477 messages. Of these, 416 were explicit requests to hold traffic or let traffic in; 377 reached a receiver before the episode ended. Twenty-four requests were followed by a matching change at the first response opportunity. Those matches represented only fifteen distinct signal changes, because several requests could match one switch.</p>
+<p>That was association, not causation. The receiving agent might have switched because of its own queue anyway.</p>
+<p>We then replayed frozen decision snapshots twice: once with the recorded inbox and once with that inbox removed, preserving local observations and retained history. Removing the inbox changed the preferred HOLD/SWITCH action in <strong>39 of 207 hybrid snapshots</strong>, and <strong>36 of 204 structured-only snapshots</strong>. Removing just the free-text fields changed 22 of the 207 hybrid preferred actions.</p>
+<p>So the message input influenced the frozen policy. But this did not establish a throughput benefit. These were single-decision interventions, not complete counterfactual traffic episodes. Removing messages also changed prompt length and token positions. Earlier messages might already have shaped the local state we held fixed.</p>
+<p><strong>Input sensitivity, following a request, and useful coordination are three different claims.</strong> Our evidence supported the first more clearly than the last.</p>
+<h2 id="the-whiteboard-experiment-had-a-particularly-revealing-failure">The whiteboard experiment had a particularly revealing failure</h2>
+<p>We replaced private recipients with a shared whiteboard. All four agents could read delivered structured posts; traffic measurements and signal control remained local. The change also altered the prompt and posting action, so it was not a pure privacy-only ablation.</p>
+<p>After ten epochs, mean completed trips fell from <strong>13.8 before training to 12.7</strong>. More revealing than the score was the communication audit: across all 480 epoch-ten validation decisions, the policy selected <strong>NO_POST</strong>. The same silence appeared at every evaluated checkpoint, including epoch zero.</p>
+<p>Sampled training did contain posts. Deterministic validation selected each action factor's most likely option, which was not necessarily representative of the sampled training behavior. The board worked, but the evaluated policy was silent.</p>
+<p>This meant we had not actually tested successful active whiteboard coordination. We had tested a policy that could post and usually chose not to during evaluation. We should have checked that distinction before interpreting the traffic score.</p>
+<p>We subsequently made status broadcasting mandatory and separate from optional coordination. The simulator supplied truthful local status; the model selected an additional warning or traffic request. One untrained diagnostic produced 48 status posts, 40 hold requests, two congestion warnings and six let-traffic-in requests. It completed ten trips on one familiar scenario. That demonstrated communication delivery, not learned cooperation or improvement.</p>
+<h2 id="two-environment-redesigns-exposed-two-different-problems">Two environment redesigns exposed two different problems</h2>
+<p>The one-minute episodes were a short horizon for delayed traffic consequences. To study something more realistic, we built a full-day variant with morning and evening peaks and seeded traffic bursts. Half-hour policy decisions selected repeating green-duration programs; the simulation still advanced through every physical step.</p>
+<p>At light demand, daily completed trips were close to the maximum scheduled demand. With 500-metre junction spacing and twice the original arrival intensity, fixed timing completed <strong>132,811 of 132,890 scheduled trips across ten days: 99.94%</strong>. Longer roads and more traffic had not yet produced a useful daily-throughput gap. A controller might still reduce delay, but had little room to improve completed trips if the backlog cleared later.</p>
+<p>At five times the original intensity, there was a substantial backlog. On the same first three validation days, fixed timing averaged 20,287.3 completed trips, initial Qwen 13,348.0, and Qwen after two PPO epochs 6,471.7. Only two of the planned ten epochs fit into the five-hour allocation. That training experiment was incomplete and deteriorating, not a successful harder benchmark.</p>
+<p>Profiling a frozen policy explained much of the runtime. One physical day required <strong>432,000 simulation steps</strong> and took about <strong>49.9 minutes</strong>, excluding model loading. SUMO step calls accounted for 30.6 minutes. The four-agent inference batches had a median warm latency of about 1.29 seconds, but the first call took 133.78 seconds. In this probe, simulation and per-step tracking dominated; making warm inference faster would not remove most of the runtime.</p>
+<p>Then we simplified radically: two signals, a literal two-way road, fifty metres between signals, thirty scheduled cars, and sixty-second episodes. Crucially, there were <strong>no conflicting cross-street movements</strong>. Both directions could safely stay green. A red interval was an imposed delay rather than a necessary allocation between competing flows.</p>
+<div class="table-wrap" role="region" aria-label="Experiment results" tabindex="0"><table>
+<thead>
+<tr>
+<th>Two-signal corridor controller</th>
+<th style="text-align:right">Mean completed trips</th>
+<th style="text-align:right">Mean crossing vehicle-seconds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Original fixed-time</td>
+<td style="text-align:right">17.6</td>
+<td style="text-align:right">344.84</td>
+</tr>
+<tr>
+<td>Always green</td>
+<td style="text-align:right">22.4</td>
+<td style="text-align:right">196.84</td>
+</tr>
+<tr>
+<td>Local adaptive</td>
+<td style="text-align:right">21.8</td>
+<td style="text-align:right">224.24</td>
+</tr>
+<tr>
+<td>Qwen after 10 PPO epochs</td>
+<td style="text-align:right">21.6</td>
+<td style="text-align:right">197.44</td>
+</tr>
+</tbody>
+</table></div>
+<p>These means cover the same five demand seeds. Qwen improved over the original fixed-time comparator, but did not beat always green. Development-tuned fixed timings also matched always green by keeping the first green long enough to cover the episode. The trained Qwen row was carried forward from its saved evaluation, not remeasured in the later CPU baseline batch.</p>
+<p>The simpler environment was useful for debugging. It was a weak test of coordination: removing the conflict also removed much of the reason to negotiate.</p>
+<h2 id="the-failures-worth-carrying-forward">The failures worth carrying forward</h2>
+<p>Some failures belonged to our implementation. An early text-generating run produced increasingly unreadable messages. Its objective included exploration pressure over generated words without anchoring them to the pretrained language distribution. Separating structured-action exploration from text generation and adding a language reference penalty improved readability in a short pilot; it did not establish factual grounding or better traffic control. Interrupted workers and stale progress metadata were operational failures too. They were not explanations to attach to every disappointing policy.</p>
+<p>Other failures belonged to the experiment design. We changed environments and protocols too often to treat the whole sequence as a controlled study. We had short horizons, shared delayed rewards, repeatedly consulted validation cases, and baselines that sometimes revealed almost no room for improvement. A larger model or more epochs did not settle those questions.</p>
+<p>Before spending on another training run, I would now want four things:</p>
+<ol>
+<li><strong>A genuine control trade-off.</strong> Competing movements, downstream capacity or another constraint that makes a local decision consequential.</li>
+<li><strong>A measured gap between simple controls and a stronger reference.</strong> Difficulty alone is not evidence of a learnable coordination opportunity.</li>
+<li><strong>A communication intervention with closed-loop outcomes.</strong> Run complete matched episodes with and without the channel, rather than infer benefit from plausible dialogue.</li>
+<li><strong>A locked evaluation protocol.</strong> Separate development scenarios from the final test; report trips, backlog and time with their denominators.</li>
+</ol>
+<p>The conclusion is narrower than “LLMs cannot do traffic control.” We did not establish an advantage for the LLM-based coordination we built. The useful outcome was learning to demand behavioral and traffic evidence before calling a training run successful.</p>
+<h2 id="data-and-scope">Data and scope</h2>
+<p>This post synthesizes saved experiments recorded in November and December 2026. It reports archived results; no new training was run to write it. The model sizes, rewards, horizons and communication protocols changed between experiment families, so their scores are not interchangeable. The short-grid results, daily results and corridor results are separate comparisons.</p>
+<p>Published companion files include the <a href="data/early-comparison.csv">ten-scenario comparison</a>, <a href="data/fifty-epochs.csv">fifty-epoch validation curve</a>, <a href="data/later-results.json">selected later results</a>, and <a href="data/sources.json">source manifest</a>. The manifest records source-document hashes and scope notes. It is not a release of all training logs, checkpoints or a turnkey reproduction package. None of these small, exploratory runs establishes a general limit on LLMs or reinforcement learning.</p>
+<div class="source-note">Archived experiments, not a new training run. <a href="article.md">Read the Markdown source</a> · <a href="data/sources.json">Source manifest</a></div></article><aside aria-label="On this page"><strong>In this experiment</strong><ul><li><a href="#what-the-agents-actually-controlled">What the agents actually controlled</a></li><li><a href="#what-we-rewarded-and-what-we-measured">What we rewarded—and what we measured</a></li><li><a href="#the-first-serious-comparison-a-timer-beat-both-learned-checkpoints">The first serious comparison: a timer beat both learned checkpoints</a></li><li><a href="#more-epochs-were-not-a-remedy">More epochs were not a remedy</a></li><li><a href="#messages-could-change-a-decision-without-improving-traffic">Messages could change a decision without improving traffic</a></li><li><a href="#the-whiteboard-experiment-had-a-particularly-revealing-failure">The whiteboard experiment had a particularly revealing failure</a></li><li><a href="#two-environment-redesigns-exposed-two-different-problems">Two environment redesigns exposed two different problems</a></li><li><a href="#the-failures-worth-carrying-forward">The failures worth carrying forward</a></li><li><a href="#data-and-scope">Data and scope</a></li></ul><div class="download"><a href="data/early-comparison.csv">Download the early results ↓</a></div></aside></div></main><footer class="shell foot">Alok Kothari · Experiments and research notes.<br>Published December 8, 2026. <a href="https://github.com/ak-ws/ak-ws.github.io">Site source</a></footer></body></html>

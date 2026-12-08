@@ -1,0 +1,249 @@
+{
+  "scope": "Different experiment families; scores cannot be pooled. Historical validation scenarios were repeatedly consulted.",
+  "structured50": {
+    "completed_ppo_epochs": 50,
+    "training_episodes": 100,
+    "validation_checkpoints": 26,
+    "best_epoch": 16,
+    "best_trips": 14.1,
+    "initial": {
+      "epoch": 0,
+      "completed_trips": 13.1,
+      "intersection_crossing_time": 1891.7199999999998,
+      "reward": 11.208279999999998,
+      "critic_prediction_mse": null,
+      "critic_mse": 95.94534563973892
+    },
+    "final": {
+      "epoch": 50,
+      "completed_trips": 11.9,
+      "intersection_crossing_time": 1901.4399999999998,
+      "reward": 9.998560000000001,
+      "critic_prediction_mse": null,
+      "critic_mse": 67.22051010881776
+    }
+  },
+  "whiteboard_validation_curve": [
+    {
+      "epoch": 0,
+      "completed_trips": 13.8,
+      "intersection_crossing_time": 1847.56,
+      "reward": 11.952440000000001
+    },
+    {
+      "epoch": 2,
+      "completed_trips": 12.1,
+      "intersection_crossing_time": 1877.98,
+      "reward": 10.22202
+    },
+    {
+      "epoch": 4,
+      "completed_trips": 12.6,
+      "intersection_crossing_time": 1871.6399999999999,
+      "reward": 10.72836
+    },
+    {
+      "epoch": 6,
+      "completed_trips": 12.0,
+      "intersection_crossing_time": 1888.8400000000001,
+      "reward": 10.11116
+    },
+    {
+      "epoch": 8,
+      "completed_trips": 12.9,
+      "intersection_crossing_time": 1849.08,
+      "reward": 11.050920000000001
+    },
+    {
+      "epoch": 10,
+      "completed_trips": 12.7,
+      "intersection_crossing_time": 1875.4200000000005,
+      "reward": 10.82458
+    }
+  ],
+  "corridor": {
+    "heldout_seeds": [
+      11,
+      22,
+      33,
+      44,
+      55
+    ],
+    "controllers": {
+      "fixed": {
+        "completed_trips": 17.6,
+        "crossing_vehicle_seconds": 344.84000000000043,
+        "average_completed_crossing_seconds": 8.322316674038028,
+        "entry_waiting_vehicle_seconds": 237.59691619999995,
+        "reward": 11.775630837999996,
+        "remaining": 7.4,
+        "waiting_to_enter": 5
+      },
+      "always_green": {
+        "completed_trips": 22.4,
+        "crossing_vehicle_seconds": 196.83999999999986,
+        "average_completed_crossing_seconds": 3.901409394593484,
+        "entry_waiting_vehicle_seconds": 91.99691620000004,
+        "reward": 19.511630838,
+        "remaining": 4.8,
+        "waiting_to_enter": 2.8
+      },
+      "local_adaptive": {
+        "completed_trips": 21.8,
+        "crossing_vehicle_seconds": 224.24000000000018,
+        "average_completed_crossing_seconds": 4.479132117638559,
+        "entry_waiting_vehicle_seconds": 101.91691619999997,
+        "reward": 18.538430837999996,
+        "remaining": 5.2,
+        "waiting_to_enter": 3
+      },
+      "random_legal": {
+        "completed_trips": 12,
+        "crossing_vehicle_seconds": 424.44000000000005,
+        "average_completed_crossing_seconds": 9.528348923959818,
+        "entry_waiting_vehicle_seconds": 165.63691620000003,
+        "reward": 6.0992308379999995,
+        "remaining": 10,
+        "waiting_to_enter": 8
+      },
+      "tuned_fixed": {
+        "completed_trips": 22.4,
+        "crossing_vehicle_seconds": 196.83999999999986,
+        "average_completed_crossing_seconds": 3.901409394593484,
+        "entry_waiting_vehicle_seconds": 91.99691620000004,
+        "reward": 19.511630838,
+        "remaining": 4.8,
+        "waiting_to_enter": 2.8
+      },
+      "coordinated_fixed": {
+        "completed_trips": 22.4,
+        "crossing_vehicle_seconds": 196.83999999999986,
+        "average_completed_crossing_seconds": 3.901409394593484,
+        "entry_waiting_vehicle_seconds": 91.99691620000004,
+        "reward": 19.511630838,
+        "remaining": 4.8,
+        "waiting_to_enter": 2.8
+      }
+    },
+    "qwen_epoch10": {
+      "completed_trips": 21.6,
+      "crossing_vehicle_seconds": 197.43999999999994,
+      "average_completed_crossing_seconds": 3.9940760612601505
+    },
+    "qwen_epoch10_freshly_remeasured_in_baseline_batch": false
+  },
+  "daily_frozen_policy_profile": {
+    "day_wall_seconds": 2993.737715692,
+    "model_loading_seconds": 164.403267574,
+    "inference_seconds": [
+      133.779865546,
+      1.2925845729999992,
+      1.2925341370000183,
+      1.2935343800000396,
+      1.2900516070000094,
+      1.289481362999993,
+      1.2899154319999866,
+      1.2902159110000184,
+      1.2921087779999993,
+      1.2904140169999891,
+      1.2902101759999596,
+      1.292285473999982,
+      1.2967418890000317,
+      1.2914170619999936,
+      1.2907293729999765,
+      1.2916304120000177,
+      1.2955860510000434,
+      1.2933680280000317,
+      1.2964708599999994,
+      1.2976326090000612,
+      1.2929137749999882,
+      1.2972351020000588,
+      1.2932478699999592,
+      1.2921784650000063,
+      1.288919437000004,
+      1.286424860000011,
+      1.2882002510000348,
+      1.3184473569999682,
+      1.2877403899999535,
+      1.2890548929999568,
+      1.3169067310000173,
+      1.2865796480000427,
+      1.287417545000153,
+      1.2859754309999971,
+      1.2842057599998498,
+      1.283387027000117,
+      1.2844934749998629,
+      1.2816063739999208,
+      1.2814333599999372,
+      1.2816005640002004,
+      1.2816263229997276,
+      1.3064799069998116,
+      1.2826280100002805,
+      1.282651051999892,
+      1.2842770389997895,
+      1.2928050570003506,
+      1.2849097719999918,
+      1.281283132000226
+    ],
+    "physics_step_seconds": 0.2,
+    "training_performed": false,
+    "components": {
+      "day_setup": {
+        "seconds": 2.8488759359999847,
+        "calls": 1
+      },
+      "event_serialization_writing": {
+        "seconds": 0.8901853419907866,
+        "calls": 59804
+      },
+      "actor_decisions": {
+        "seconds": 194.45531687899972,
+        "calls": 48
+      },
+      "step_sumo_physics": {
+        "seconds": 1834.4511923389173,
+        "calls": 432000
+      },
+      "step_events_entry_subscriptions": {
+        "seconds": 520.6928280871796,
+        "calls": 432000
+      },
+      "step_signal_control": {
+        "seconds": 2.7033965459089018,
+        "calls": 432000
+      },
+      "step_crossing_timers": {
+        "seconds": 110.65207128900329,
+        "calls": 432000
+      },
+      "step_vehicle_metrics_registry": {
+        "seconds": 174.5909170531006,
+        "calls": 432000
+      },
+      "step_lane_metrics": {
+        "seconds": 13.826052005978056,
+        "calls": 432000
+      },
+      "runner_step_total": {
+        "seconds": 2673.8501286209557,
+        "calls": 432000
+      },
+      "snapshot_acquisition": {
+        "seconds": 1.6360989249965314,
+        "calls": 1441
+      },
+      "snapshot_serialization_writing": {
+        "seconds": 2.3017436240007214,
+        "calls": 1441
+      },
+      "remote_persistence": {
+        "seconds": 117.46005123400181,
+        "calls": 49
+      },
+      "day_finalization": {
+        "seconds": 0.6773667760003264,
+        "calls": 1
+      }
+    }
+  }
+}
