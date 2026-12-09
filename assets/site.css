@@ -14,6 +14,9 @@
 .author-toc{border-top:2px solid var(--accent);padding-top:17px;margin-top:34px}
 @media(max-width:980px){.profile-page{display:block}.profile-page>.article-layout{display:flex;flex-direction:column}.profile-page .author-sidebar{position:static;order:-1;margin:0 0 34px;max-height:none;overflow:visible;width:100%;max-width:770px}.author-photo{max-width:160px}.author-toc{display:none}}
 
-.home-page>.home-content{grid-column:1;grid-row:1;min-width:0}
-.home-page>.author-sidebar{grid-row:1;margin-top:90px}
-@media(max-width:980px){.home-page{display:flex;flex-direction:column}.home-page>.home-content{display:contents}.home-page .home-header{order:0;padding-bottom:30px}.home-page .author-sidebar{order:1;margin-top:0}.home-page .post-card{order:2;width:100%}}
+/* Keep the homepage portrait inside the introductory hero itself. */
+.home-hero{display:grid;grid-template-columns:minmax(0,1fr) 240px;column-gap:64px;align-items:center;max-width:none}
+.home-intro{min-width:0}
+.home-hero>.author-sidebar{display:block;position:static;border:0;padding:0;margin:0;max-height:none;overflow:visible;font:13px/1.6 system-ui,sans-serif;color:var(--muted)}
+.home-hero .author-photo{max-width:208px}
+@media(max-width:760px){.home-hero{grid-template-columns:minmax(0,1fr);gap:30px}.home-hero>.author-sidebar{width:240px;max-width:100%;justify-self:start}.home-hero .author-photo{max-width:160px}}

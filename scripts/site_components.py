@@ -1,5 +1,13 @@
 """Shared presentation used by the homepage, published articles, and drafts."""
 import html
+import hashlib
+from pathlib import Path
+
+
+def stylesheet_url(filename):
+    path = Path(__file__).resolve().parents[1] / "assets" / filename
+    version = hashlib.sha256(path.read_bytes()).hexdigest()[:12]
+    return f"/assets/{filename}?v={version}"
 
 
 def author_sidebar(toc="", toc_title="In these notes", download=""):

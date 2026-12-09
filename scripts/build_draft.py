@@ -5,7 +5,7 @@ import html
 import re
 
 from markdown_it import MarkdownIt
-from site_components import author_sidebar
+from site_components import author_sidebar, stylesheet_url
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -61,7 +61,7 @@ def build(slug, published=False):
 <meta name="description" content="{description}">
 {metadata}
 <meta name="theme-color" content="#faf9f5">
-<link rel="stylesheet" href="/assets/site.css"><link rel="stylesheet" href="/assets/draft.css">
+<link rel="stylesheet" href="{stylesheet_url('site.css')}"><link rel="stylesheet" href="{stylesheet_url('draft.css')}">
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
 <div class="shell"><nav class="nav" aria-label="Main"><a class="name" href="/">Alok Kothari</a><div class="links"><a href="/">Notes</a></div></nav></div>
