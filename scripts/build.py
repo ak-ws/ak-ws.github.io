@@ -2,10 +2,12 @@
 from pathlib import Path
 import html,re,json,hashlib
 from markdown_it import MarkdownIt
+from build_draft import build as build_swarm_article
 ROOT=Path(__file__).resolve().parents[1]
 SLUG='when-llms-failed-at-traffic-control'
 POST=ROOT/'posts'/SLUG
 URL='https://ak-ws.github.io'
+SWARM_SLUG='the-types-of-errors-swarms-do'
 source=(POST/'article.md').read_text()
 title=source.splitlines()[0].removeprefix('# ')
 words=len(source.split());minutes=round(words/220)
@@ -16,7 +18,7 @@ def heading(m):
  text=m.group(1);anchor=re.sub('[^a-z0-9]+','-',html.unescape(re.sub('<[^>]+>','',text)).lower()).strip('-');headings.append((anchor,text));return f'<h2 id="{anchor}">{text}</h2>'
 body=re.sub(r'<h2>(.*?)</h2>',heading,body)
 body=body.replace('<table>','<div class="table-wrap" role="region" aria-label="Experiment results" tabindex="0"><table>').replace('</table>','</table></div>')
-nav='<a class="skip" href="#main">Skip to content</a><div class="shell"><nav class="nav" aria-label="Main"><a class="name" href="/">Alok Kothari</a><div class="links"><a href="/">Notes</a><a href="https://github.com/ak-ws">GitHub</a></div></nav></div>'
+nav='<a class="skip" href="#main">Skip to content</a><div class="shell"><nav class="nav" aria-label="Main"><a class="name" href="/">Alok Kothari</a><div class="links"><a href="/">Notes</a></div></nav></div>'
 foot='<footer class="shell foot">Alok Kothari · Experiments and research notes.<br>Published December 8, 2026. <a href="https://github.com/ak-ws/ak-ws.github.io">Site source</a></footer>'
 def page(title,description,path,content,article=False):
  url=URL+path
@@ -26,9 +28,14 @@ desc='A negative result from multi-agent traffic control: PPO, GRPO, whiteboards
 toc=''.join(f'<li><a href="#{a}">{t}</a></li>' for a,t in headings)
 content=f'''<main class="shell" id="main"><header class="article-header"><p class="kicker">Field notes / multi-agent reinforcement learning</p><h1>{html.escape(title)}</h1><div class="meta"><span>Alok Kothari</span><span><time datetime="2026-12-08">December 8, 2026</time></span><span>{minutes} min read</span></div></header><div class="article-layout"><article class="article">{body}<div class="source-note">Archived experiments, not a new training run. <a href="article.md">Read the Markdown source</a> · <a href="data/sources.json">Source manifest</a></div></article><aside aria-label="On this page"><strong>In this experiment</strong><ul>{toc}</ul><div class="download"><a href="data/early-comparison.csv">Download the early results ↓</a></div></aside></div></main>'''
 (POST/'index.html').write_text(page(title,desc,f'/posts/{SLUG}/',content,True))
-home=f'''<main class="shell" id="main"><header class="home-header"><p class="kicker">Alok Kothari / research notes</p><h1>Experiments.<br>Including the ones<br>that didn’t work.</h1><p>Notes on AI systems, learning, and what happens when an idea meets the measurements.</p></header><article class="post-card"><p class="kicker">Reinforcement learning · December 8, 2026</p><h2><a href="/posts/{SLUG}/">{html.escape(title)}</a></h2><p>Four agents, a miniature city, and a lot of messages. PPO, GRPO, and a shared whiteboard did not establish an advantage over simple traffic controllers. Here is what the recorded experiments actually showed.</p><a class="read" href="/posts/{SLUG}/">Read the experiment →</a><span class="meta"> &nbsp; {minutes} min read · data included</span></article></main>'''
+build_swarm_article(SWARM_SLUG, published=True)
+swarm_source=(ROOT/'posts'/SWARM_SLUG/'article.md').read_text()
+swarm_title=html.escape(swarm_source.splitlines()[0].removeprefix('# '))
+swarm_minutes=max(1,round(len(swarm_source.split())/220))
+swarm_card=f'''<article class="post-card"><p class="kicker">Multi-agent systems · December 8, 2026</p><h2><a href="/posts/{SWARM_SLUG}/">{swarm_title}</a></h2><p>A swarm can produce useful responses and still fail as a system. Ten kinds of errors from our Enron experiments: lost objectives, abandoned tasks, stale recovery, missing context, and more.</p><a class="read" href="/posts/{SWARM_SLUG}/">Read the field notes →</a><span class="meta"> &nbsp; {swarm_minutes} min read · experiment summary included</span></article>'''
+home=f'''<main class="shell" id="main"><header class="home-header"><p class="kicker">Alok Kothari / research notes</p><h1>Experiments.<br>Including the ones<br>that didn’t work.</h1><p>Notes on AI systems, learning, and what happens when an idea meets the measurements.</p></header>{swarm_card}<article class="post-card"><p class="kicker">Reinforcement learning · December 8, 2026</p><h2><a href="/posts/{SLUG}/">{html.escape(title)}</a></h2><p>Four agents, a miniature city, and a lot of messages. PPO, GRPO, and a shared whiteboard did not establish an advantage over simple traffic controllers. Here is what the recorded experiments actually showed.</p><a class="read" href="/posts/{SLUG}/">Read the experiment →</a><span class="meta"> &nbsp; {minutes} min read · data included</span></article></main>'''
 (ROOT/'index.html').write_text(page('Experiments and research notes','Alok Kothari’s notes on AI systems and experiments, including negative results.','/',home))
 (ROOT/'.nojekyll').touch()
-(ROOT/'sitemap.xml').write_text(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>{URL}/</loc></url><url><loc>{URL}/posts/{SLUG}/</loc></url></urlset>\n')
+(ROOT/'sitemap.xml').write_text(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>{URL}/</loc></url><url><loc>{URL}/posts/{SLUG}/</loc></url><url><loc>{URL}/posts/{SWARM_SLUG}/</loc></url></urlset>\n')
 (ROOT/'robots.txt').write_text(f'User-agent: *\nAllow: /\nSitemap: {URL}/sitemap.xml\n')
 print(f'Built home + post: {words} words, {len(headings)} sections, {minutes}-minute read.')

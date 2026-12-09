@@ -19,3 +19,20 @@ python3 -m http.server 8765
 The traffic article is a retrospective synthesis of preserved experiment records.
 Public CSVs, selected numerical summaries and hashes accompany it. Private cloud
 controls, authentication, checkpoints and raw research archives are not published.
+
+Published swarm article: https://ak-ws.github.io/posts/the-types-of-errors-swarms-do/
+The main build renders both articles and updates the homepage and sitemap.
+
+Local unpublished drafts live under `drafts/`, which is excluded from Git. To rebuild the swarm-errors draft
+with the site's existing Python dependencies installed:
+
+```sh
+python3 scripts/build_draft.py the-types-of-errors-swarms-do
+python3 -m http.server 8765 --bind 127.0.0.1
+```
+
+Preview: http://127.0.0.1:8765/drafts/the-types-of-errors-swarms-do/
+The draft is unlisted, marked `noindex`, and excluded from the public homepage and
+sitemap. To publish a reviewed draft, promote its article and public-safe data to
+`posts/`, then add it to the main build. Draft flags alone do not make a static
+file private if it is deliberately deployed.

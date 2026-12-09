@@ -1,0 +1,41 @@
+{
+  "finished_at": "2026-12-09T01:24:56.501928+00:00",
+  "selected_emails": 109886,
+  "all_source_outcomes_resolved": true,
+  "states": {
+    "explicit_no_event": 3839,
+    "structured_records_retained": 1,
+    "verified_extraction": 96340,
+    "verified_extraction_reused": 9706
+  },
+  "active_observations": 102833,
+  "finalization_new_observations": 60,
+  "finalization_citation_links_hash_offset_verified": 86,
+  "stale_tasks_restored_from_success_receipts_without_calls": 31,
+  "remaining_mandatory_source_tasks": 0,
+  "tests_passed": 43,
+  "limitations": "Source-linked model interpretations; this check verifies source spans and processing outcomes, not independent factual/legal truth. Prior optional correction and legacy annotations remain visible.",
+  "budget": {
+    "attempts": 7645,
+    "confirmed": 21.8333231,
+    "reserved": 1.51670004,
+    "cap": 50.0
+  },
+  "preparation": {
+    "python_workers": 10,
+    "api_concurrency": 6,
+    "email_inputs": 101918,
+    "initial_batches": 4769,
+    "maximum_estimated_input_tokens": 50000,
+    "overlapped_with_api_submission": false
+  },
+  "returned_mail_case": {
+    "source_copies": 3,
+    "tasks_per_copy": 154,
+    "requests_touching_copies": 1012,
+    "confirmed_cost_usd": 0.9472954,
+    "accounting_note": "Overlapping subset of pilot totals, not additional spending."
+  },
+  "publication_status": "published",
+  "provenance": "Extracted from retained experiment verification and audit records; original research artifacts remain private."
+}

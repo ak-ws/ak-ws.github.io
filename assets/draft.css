@@ -1,0 +1,21 @@
+.draft-notice{display:flex;align-items:center;gap:14px;margin:0 0 24px;font:14px/1.5 system-ui,sans-serif;color:var(--muted)}
+.draft-notice strong{display:inline-block;background:#f4e7d5;border:1px solid #e5d0af;color:#785329;border-radius:4px;padding:4px 10px;font-size:12px;letter-spacing:.05em;text-transform:uppercase}
+.article .table-wrap{background:#fffdfa}
+.article table{min-width:660px;table-layout:fixed}
+.article th:first-child,.article td:first-child{width:22%;padding-left:12px}
+.article th:nth-child(2){width:37%}
+.article td{vertical-align:top}
+.article .table-wrap:focus-visible{outline:3px solid var(--warm);outline-offset:4px}
+@media(max-width:600px){.draft-notice{font-size:12px;gap:10px}}
+.draft-page{display:grid;grid-template-columns:minmax(0,770px) minmax(0,1fr);column-gap:64px;align-items:start}
+.draft-page>.article-header{grid-column:1;grid-row:1}
+.draft-page>.article-layout{display:contents}
+.draft-page>.article-layout>.article{grid-column:1;grid-row:2}
+.draft-page .author-sidebar{display:block;grid-column:2;grid-row:1 / span 2;border:0;padding:0;margin:65px 0 0;top:30px;max-height:calc(100vh - 60px);overflow-y:auto}
+.author-card{text-align:center}
+.author-photo{display:block;width:100%;max-width:208px;height:auto;aspect-ratio:4 / 5;object-fit:cover;object-position:50% 40%;border-radius:8px;margin:0 auto 18px;border:1px solid var(--line)}
+.author-card .author-name{margin:0 0 12px;color:var(--ink);font:400 25px/1.25 Georgia,'Times New Roman',serif;letter-spacing:-.025em}
+.author-social{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;font:14px/1.5 system-ui,sans-serif}
+.author-social a{color:var(--accent);text-decoration:underline;text-underline-offset:4px}
+.author-toc{border-top:2px solid var(--accent);padding-top:17px;margin-top:34px}
+@media(max-width:980px){.draft-page{display:block}.draft-page>.article-layout{display:flex;flex-direction:column}.draft-page .author-sidebar{position:static;order:-1;margin:0 0 34px;max-height:none;overflow:visible;width:100%;max-width:770px}.author-photo{max-width:160px}.author-toc{display:none}}
