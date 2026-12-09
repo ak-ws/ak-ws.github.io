@@ -22,6 +22,9 @@ controls, authentication, checkpoints and raw research archives are not publishe
 
 Published swarm article: https://ak-ws.github.io/posts/the-types-of-errors-swarms-do/
 The main build renders both articles and updates the homepage and sitemap.
+The homepage and every article share the author photo, name, LinkedIn, and GitHub
+card from `scripts/site_components.py`, with its responsive layout in
+`assets/site.css`. New draft/article renders use the same component.
 
 Local unpublished drafts live under `drafts/`, which is excluded from Git. To rebuild the swarm-errors draft
 with the site's existing Python dependencies installed:

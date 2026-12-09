@@ -5,6 +5,7 @@ import html
 import re
 
 from markdown_it import MarkdownIt
+from site_components import author_sidebar
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -64,21 +65,14 @@ def build(slug, published=False):
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
 <div class="shell"><nav class="nav" aria-label="Main"><a class="name" href="/">Alok Kothari</a><div class="links"><a href="/">Notes</a></div></nav></div>
-<main class="shell draft-page" id="main">
+<main class="shell profile-page" id="main">
 <header class="article-header"><p class="kicker">Field notes / multi-agent systems</p>
 {notice}
 <h1>{safe_title}</h1><div class="meta"><span>Alok Kothari</span><span><time datetime="2026-12-08">December 8, 2026</time></span><span>{minutes} min read</span></div>
 </header>
 <div class="article-layout"><article class="article">{body}
 <div class="source-note">{source_note} <a href="article.md">Markdown source</a> · <a href="data/experiment-summary.json">Experiment summary</a></div>
-</article><aside class="author-sidebar" aria-label="Author and article navigation">
-<section class="author-card" aria-labelledby="author-name">
-<img class="author-photo" src="/assets/alok-kothari.png" alt="Alok Kothari" width="208" height="260" decoding="async">
-<h2 id="author-name" class="author-name">Alok Kothari</h2>
-<nav class="author-social" aria-label="Alok Kothari profiles"><a href="https://www.linkedin.com/in/alokkothari/">LinkedIn ↗</a><a href="https://github.com/ak-ws">GitHub ↗</a></nav>
-</section>
-<nav class="author-toc" aria-label="On this page"><strong>In these notes</strong><ul>{toc}</ul></nav>
-</aside></div>
+</article>{author_sidebar(toc)}</div>
 </main><footer class="shell foot">Alok Kothari · Experiments and research notes.<br><a href="https://ak-ws.github.io/">Website</a> · <a href="https://x.com/ametaheuristic">X</a> · <a href="https://www.linkedin.com/in/alokkothari/">LinkedIn</a><br>{footer_note}</footer>
 </body></html>'''
     (folder / "index.html").write_text(result)
