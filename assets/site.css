@@ -20,3 +20,9 @@
 .home-hero>.author-sidebar{display:block;position:static;border:0;padding:0;margin:0;max-height:none;overflow:visible;font:13px/1.6 system-ui,sans-serif;color:var(--muted)}
 .home-hero .author-photo{max-width:208px}
 @media(max-width:760px){.home-hero{grid-template-columns:minmax(0,1fr);gap:30px}.home-hero>.author-sidebar{width:240px;max-width:100%;justify-self:start}.home-hero .author-photo{max-width:160px}}
+
+.coming-next{max-width:850px;margin:0 0 38px;padding:24px 28px;border:1px solid var(--line);border-radius:8px;background:#f0f2eb}
+.coming-next .kicker{margin-bottom:12px}
+.coming-next ol{margin:0;padding-left:24px}
+.coming-next li{padding-left:4px;margin:6px 0;font-size:20px;line-height:1.6}
+@media(max-width:600px){.coming-next{padding:20px;margin-bottom:28px}.coming-next li{font-size:18px}}
