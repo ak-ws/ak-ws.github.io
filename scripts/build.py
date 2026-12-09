@@ -28,7 +28,7 @@ def page(title,description,path,content,article=False):
 desc='A negative result from multi-agent traffic control: PPO, GRPO, whiteboards, and why simple baselines kept winning.'
 toc=''.join(f'<li><a href="#{a}">{t}</a></li>' for a,t in headings)
 download='<div class="download"><a href="data/early-comparison.csv">Download the early results ↓</a></div>'
-content=f'''<main class="shell profile-page" id="main"><header class="article-header"><p class="kicker">Field notes / multi-agent reinforcement learning</p><h1>{html.escape(title)}</h1><div class="meta"><span>Alok Kothari</span><span><time datetime="2026-12-08">December 8, 2026</time></span><span>{minutes} min read</span></div></header><div class="article-layout"><article class="article">{body}<div class="source-note">Archived experiments, not a new training run. <a href="article.md">Read the Markdown source</a> · <a href="data/sources.json">Source manifest</a></div></article>{author_sidebar(toc, 'In this experiment', download)}</div></main>'''
+content=f'''<main class="shell profile-page" id="main"><header class="article-header"><p class="kicker">Field notes / multi-agent reinforcement learning</p><h1>{html.escape(title)}</h1><div class="meta"><span>Alok Kothari</span><span><time datetime="2026-12-08">December 8, 2026</time></span><span>{minutes} min read</span></div></header><div class="article-layout"><article class="article">{body}</article>{author_sidebar(toc, 'In this experiment', download)}</div></main>'''
 (POST/'index.html').write_text(page(title,desc,f'/posts/{SLUG}/',content,True))
 build_swarm_article(SWARM_SLUG, published=True)
 swarm_source=(ROOT/'posts'/SWARM_SLUG/'article.md').read_text()
