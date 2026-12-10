@@ -2,6 +2,10 @@
 
 Public site: https://ak-ws.github.io/
 
+Writing sections: Professional at `/` (research articles and upcoming experiments),
+Personal at `/personal/` (ready for future personal writing). Shared navigation is
+rendered by `site_navigation()` in `scripts/site_components.py`.
+
 GitHub Pages publishes static files from the main branch, repository root.
 Article Markdown and public companion data are under posts/. Generated HTML is
 committed, so publishing requires no server or build service.

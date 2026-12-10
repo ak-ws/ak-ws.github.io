@@ -5,7 +5,7 @@ import html
 import re
 
 from markdown_it import MarkdownIt
-from site_components import author_sidebar, stylesheet_url
+from site_components import author_sidebar, stylesheet_url, site_navigation
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -64,8 +64,7 @@ def build(slug, published=False):
 <meta name="theme-color" content="#faf9f5">
 <link rel="stylesheet" href="{stylesheet_url('site.css')}"><link rel="stylesheet" href="{stylesheet_url('draft.css')}">
 </head><body>
-<a class="skip" href="#main">Skip to content</a>
-<div class="shell"><nav class="nav" aria-label="Main"><a class="name" href="/">Alok Kothari</a><div class="links"><a href="/">Notes</a></div></nav></div>
+{site_navigation()}
 <main class="shell profile-page" id="main">
 <header class="article-header"><p class="kicker">Field notes / multi-agent systems</p>
 {notice}

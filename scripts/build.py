@@ -2,7 +2,7 @@
 from pathlib import Path
 import html,re,json,hashlib
 from markdown_it import MarkdownIt
-from site_components import author_sidebar, stylesheet_url
+from site_components import author_sidebar, stylesheet_url, site_navigation
 from build_draft import build as build_swarm_article
 ROOT=Path(__file__).resolve().parents[1]
 SLUG='when-llms-failed-at-traffic-control'
@@ -19,12 +19,14 @@ def heading(m):
  text=m.group(1);anchor=re.sub('[^a-z0-9]+','-',html.unescape(re.sub('<[^>]+>','',text)).lower()).strip('-');headings.append((anchor,text));return f'<h2 id="{anchor}">{text}</h2>'
 body=re.sub(r'<h2>(.*?)</h2>',heading,body)
 body=body.replace('<table>','<div class="table-wrap" role="region" aria-label="Experiment results" tabindex="0"><table>').replace('</table>','</table></div>')
-nav='<a class="skip" href="#main">Skip to content</a><div class="shell"><nav class="nav" aria-label="Main"><a class="name" href="/">Alok Kothari</a><div class="links"><a href="/">Notes</a></div></nav></div>'
+nav=site_navigation()
 foot='<footer class="shell foot">Alok Kothari · Experiments and research notes.<br>Published December 8, 2026. <a href="https://github.com/ak-ws/ak-ws.github.io">Site source</a></footer>'
 def page(title,description,path,content,article=False):
  url=URL+path
+ navigation=site_navigation('personal' if path.startswith('/personal/') else 'professional')
+ social_image=URL+('/assets/alok-kothari.png' if path.startswith('/personal/') else f'/posts/{SLUG}/figures/early-comparison.png')
  return f'''<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{html.escape(title)} · Alok Kothari</title><meta name="description" content="{html.escape(description,quote=True)}"><meta name="theme-color" content="#faf9f5"><link rel="canonical" href="{url}"><link rel="stylesheet" href="{stylesheet_url('site.css')}"><meta property="og:type" content="{'article' if article else 'website'}"><meta property="og:title" content="{html.escape(title,quote=True)}"><meta property="og:description" content="{html.escape(description,quote=True)}"><meta property="og:url" content="{url}"><meta property="og:image" content="{URL}/posts/{SLUG}/figures/early-comparison.png"><meta name="twitter:card" content="summary_large_image"></head><body>{nav}{content}{foot}</body></html>'''
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{html.escape(title)} · Alok Kothari</title><meta name="description" content="{html.escape(description,quote=True)}"><meta name="theme-color" content="#faf9f5"><link rel="canonical" href="{url}"><link rel="stylesheet" href="{stylesheet_url('site.css')}"><meta property="og:type" content="{'article' if article else 'website'}"><meta property="og:title" content="{html.escape(title,quote=True)}"><meta property="og:description" content="{html.escape(description,quote=True)}"><meta property="og:url" content="{url}"><meta property="og:image" content="{social_image}"><meta name="twitter:card" content="summary_large_image"></head><body>{navigation}{content}{foot}</body></html>'''
 desc='A negative result from multi-agent traffic control: PPO, GRPO, whiteboards, and why simple baselines kept winning.'
 toc=''.join(f'<li><a href="#{a}">{t}</a></li>' for a,t in headings)
 download='<div class="download"><a href="data/early-comparison.csv">Download the early results ↓</a></div>'
@@ -38,7 +40,10 @@ swarm_card=f'''<article class="post-card"><p class="kicker">Multi-agent systems 
 coming_next='''<section class="coming-next" aria-labelledby="coming-next-title"><p class="kicker" id="coming-next-title">Coming up next</p><ol><li>Prisoner's Dilemma and Agent Swarms.</li><li>Investigation of a scam.</li></ol></section>'''
 home=f'''<main class="shell home-page" id="main"><div class="home-content"><header class="home-header home-hero"><div class="home-intro"><p class="kicker">Alok Kothari / research notes</p><h1>Experiments.<br>Including the ones<br>that didn’t work.</h1><p>Notes on AI systems, learning, and what happens when an idea meets the measurements.</p></div>{author_sidebar()}</header>{coming_next}{swarm_card}<article class="post-card"><p class="kicker">Reinforcement learning · December 8, 2026</p><h2><a href="/posts/{SLUG}/">{html.escape(title)}</a></h2><p>Four agents, a miniature city, and a lot of messages. PPO, GRPO, and a shared whiteboard did not establish an advantage over simple traffic controllers. Here is what the recorded experiments actually showed.</p><a class="read" href="/posts/{SLUG}/">Read the experiment →</a><span class="meta"> &nbsp; {minutes} min read · data included</span></article></div></main>'''
 (ROOT/'index.html').write_text(page('Experiments and research notes','Alok Kothari’s notes on AI systems and experiments, including negative results.','/',home))
+personal=f'''<main class="shell home-page" id="main"><header class="home-header home-hero"><div class="home-intro"><p class="kicker">Alok Kothari / personal</p><h1>Personal notes.</h1><p>A space for writing beyond research and work.</p></div>{author_sidebar()}</header><section class="personal-empty" aria-label="Personal writing"><p>No personal posts published yet.</p></section></main>'''
+(ROOT/'personal').mkdir(exist_ok=True)
+(ROOT/'personal/index.html').write_text(page('Personal notes','Personal notes and reflections by Alok Kothari.','/personal/',personal))
 (ROOT/'.nojekyll').touch()
-(ROOT/'sitemap.xml').write_text(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>{URL}/</loc></url><url><loc>{URL}/posts/{SLUG}/</loc></url><url><loc>{URL}/posts/{SWARM_SLUG}/</loc></url></urlset>\n')
+(ROOT/'sitemap.xml').write_text(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>{URL}/</loc></url><url><loc>{URL}/personal/</loc></url><url><loc>{URL}/posts/{SLUG}/</loc></url><url><loc>{URL}/posts/{SWARM_SLUG}/</loc></url></urlset>\n')
 (ROOT/'robots.txt').write_text(f'User-agent: *\nAllow: /\nSitemap: {URL}/sitemap.xml\n')
 print(f'Built home + post: {words} words, {len(headings)} sections, {minutes}-minute read.')
