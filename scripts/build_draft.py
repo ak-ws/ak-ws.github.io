@@ -53,8 +53,8 @@ def build(slug, published=False):
     )
     notice = '' if published else '<div class="draft-notice"><strong>Draft</strong><span>Local preview · Not published</span></div>'
     source_note = 'Experiment notes.' if published else 'Working draft.'
-    footer_note = 'Published December 8, 2026. Updated December 10, 2026.' if published else 'Unpublished local draft.'
-    updated_note = '<span>Updated <time datetime="2026-12-10">December 10, 2026</time></span>' if published else ''
+    footer_note = 'Published December 8, 2026. Updated December 9, 2026.' if published else 'Unpublished local draft.'
+    updated_note = '<span>Updated <time datetime="2026-12-09">December 9, 2026</time></span>' if published else ''
     result = f'''<!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
