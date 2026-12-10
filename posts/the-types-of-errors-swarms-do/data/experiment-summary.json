@@ -59,5 +59,28 @@
     "scope": "Fixtures and mocked model gateways, plus native vector-search regression; not a claim of factual or legal accuracy."
   },
   "scope_note": "Top-level processing/budget figures describe the foundation checkpoint; subsequent pilot test and retrieval measurements are reported separately.",
-  "updated_on": "2026-12-09"
+  "updated_on": "2026-12-10",
+  "qwen_ppo_goal_drift": {
+    "experiment": "Qwen/PPO rollout-versus-trainer probability mismatch",
+    "source_notes": "SWARM_MISTAKES.md",
+    "date_pacific": "2026-12-09",
+    "first_job_started_pacific": "19:59:54",
+    "last_job_finished_pacific": "21:54:09",
+    "elapsed_seconds": 6855,
+    "h100_lease_minutes_approx": 36,
+    "jobs": [
+      88,
+      89,
+      91,
+      92,
+      93,
+      94
+    ],
+    "scope": "One identifiable stretch; not a total for the investigation. Elapsed time includes intervals between leases. Calling these jobs a detour is retrospective judgment.",
+    "missing_results_at_this_checkpoint": [
+      "representative mismatch frequency estimate",
+      "matched PPO learning result"
+    ],
+    "revised_rule": "Before another kernel probe, identify which PPO comparison would change depending on its result."
+  }
 }
