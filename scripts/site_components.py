@@ -39,5 +39,5 @@ def author_sidebar(toc="", toc_title="In these notes", download=""):
 <section class="author-card" aria-labelledby="author-name">
 <img class="author-photo" src="/assets/alok-kothari.png" alt="Alok Kothari" width="208" height="260" decoding="async">
 <h2 id="author-name" class="author-name">Alok Kothari</h2>
-<nav class="author-social" aria-label="Alok Kothari profiles"><a href="https://www.linkedin.com/in/alokkothari/">LinkedIn ↗</a><a href="https://github.com/ak-ws">GitHub ↗</a></nav>
+<nav class="author-social" aria-label="Alok Kothari profiles"><a href="https://www.linkedin.com/in/alokkothari/">LinkedIn ↗</a><a href="https://x.com/ametaheuristic">Twitter ↗</a></nav>
 </section>{navigation}</aside>'''
