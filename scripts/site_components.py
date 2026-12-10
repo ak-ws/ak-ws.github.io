@@ -1,7 +1,30 @@
 """Shared presentation used by the homepage, published articles, and drafts."""
 import html
 import hashlib
+import json
+import uuid
 from pathlib import Path
+from urllib.parse import urlsplit
+
+
+def analytics_scripts():
+    root = Path(__file__).resolve().parents[1]
+    config = json.loads((root / "analytics.json").read_text())
+    website_id = config.get("website_id", "")
+    if not website_id:
+        return ""
+    uuid.UUID(website_id)
+    source = config["script_url"]
+    parsed = urlsplit(source)
+    if parsed.scheme != "https" or not parsed.netloc:
+        raise ValueError("Umami tracker must use an HTTPS URL")
+    domains = ",".join(config["domains"])
+    return (
+        f'<script defer src="{html.escape(source, quote=True)}" '
+        f'data-website-id="{html.escape(website_id, quote=True)}" '
+        f'data-domains="{html.escape(domains, quote=True)}"></script>'
+        '<script defer src="/assets/analytics.js"></script>'
+    )
 
 
 def stylesheet_url(filename):

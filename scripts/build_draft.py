@@ -5,7 +5,7 @@ import html
 import re
 
 from markdown_it import MarkdownIt
-from site_components import author_sidebar, stylesheet_url, site_navigation, comments_section
+from site_components import author_sidebar, stylesheet_url, site_navigation, comments_section, analytics_scripts
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -63,7 +63,7 @@ def build(slug, published=False):
 {metadata}
 <meta name="theme-color" content="#faf9f5">
 <link rel="stylesheet" href="{stylesheet_url('site.css')}"><link rel="stylesheet" href="{stylesheet_url('draft.css')}">
-</head><body>
+{analytics_scripts() if published else ''}</head><body>
 {site_navigation()}
 <main class="shell profile-page" id="main">
 <header class="article-header"><p class="kicker">Field notes / multi-agent systems</p>

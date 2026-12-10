@@ -52,3 +52,19 @@ Readers sign in with GitHub; comments are stored in this repository's Issues.
 The repository owner must install https://github.com/apps/utterances for
 `ak-ws/ak-ws.github.io` before commenting will work. Keep Issues enabled.
 Local article drafts do not include the comment widget.
+
+## Analytics
+
+Umami is configured in `analytics.json`. An empty `website_id` disables analytics.
+Paste the public website ID and tracker URL from the Umami tracking snippet, then
+rebuild. Never put an Umami API key or password here. Production domain only;
+local previews and unpublished drafts do not report activity.
+
+Umami records pageviews automatically. `assets/analytics.js` adds native-video
+events: `video_start`, `video_progress` (25/50/75% of distinct timeline watched),
+`video_complete` (ended with at least 95% watched), and `video_end` (ended after
+skipping content). `video_watch` reports additional distinct seconds watched
+on pause, end, page hide or tab hide, excluding seeking over unwatched content.
+These are approximate browser measurements, not certified audience counts;
+replayed segments in the same page visit are not counted twice. No playback
+recordings, GitHub account details, or personal identifiers are sent by our code.
