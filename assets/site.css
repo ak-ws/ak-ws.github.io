@@ -29,6 +29,9 @@
 
 .nav .links a{padding:8px 0;border-bottom:2px solid transparent}
 .nav .links a[aria-current="true"]{border-bottom-color:var(--accent);color:var(--ink);font-weight:650}
-.personal-empty{max-width:850px;padding:28px 0 55px;border-top:1px solid var(--line);color:var(--muted)}
-.personal-empty p{margin:0}
+.personal-post{max-width:1000px;padding:28px 0 55px;border-top:1px solid var(--line)}
+.personal-post h2{font-size:clamp(28px,4vw,42px);line-height:1.2;margin:0 0 24px}
+.personal-post figure{margin:0}
+.personal-post video{display:block;width:100%;height:auto;aspect-ratio:850/478;background:#111;border-radius:8px}
+.personal-post figcaption{margin-top:14px;color:var(--muted);font-size:16px;line-height:1.6}
 @media(max-width:600px){.nav .links{gap:14px;font-size:13px}.nav .name{font-size:16px}}
