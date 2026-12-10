@@ -38,7 +38,7 @@ def build(slug, published=False):
     toc = "".join(f'<li><a href="#{anchor}">{label}</a></li>' for anchor, label in headings)
     minutes = max(1, round(len(source.split()) / 220))
     safe_title = html.escape(title)
-    description = "Reasoning, tool, handoff, scheduling, and recovery failures from our Enron swarm experiments—and what we learned from them."
+    description = "Practical considerations for building agent harnesses and swarms: goal retention, ownership, recovery, scheduling, and native retrieval failures."
     page_url = f"https://ak-ws.github.io/posts/{slug}/"
     page_title = safe_title if published else f"Draft: {safe_title}"
     metadata = (
@@ -53,7 +53,8 @@ def build(slug, published=False):
     )
     notice = '' if published else '<div class="draft-notice"><strong>Draft</strong><span>Local preview · Not published</span></div>'
     source_note = 'Experiment notes.' if published else 'Working draft.'
-    footer_note = 'Published December 8, 2026.' if published else 'Unpublished local draft.'
+    footer_note = 'Published December 8, 2026. Updated December 9, 2026.' if published else 'Unpublished local draft.'
+    updated_note = '<span>Updated <time datetime="2026-12-09">December 9, 2026</time></span>' if published else ''
     result = f'''<!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -68,7 +69,7 @@ def build(slug, published=False):
 <main class="shell profile-page" id="main">
 <header class="article-header"><p class="kicker">Field notes / multi-agent systems</p>
 {notice}
-<h1>{safe_title}</h1><div class="meta"><span>Alok Kothari</span><span><time datetime="2026-12-08">December 8, 2026</time></span><span>{minutes} min read</span></div>
+<h1>{safe_title}</h1><div class="meta"><span>Alok Kothari</span><span><time datetime="2026-12-08">December 8, 2026</time></span>{updated_note}<span>{minutes} min read</span></div>
 </header>
 <div class="article-layout"><article class="article">{body}
 <div class="source-note">{source_note} <a href="article.md">Markdown source</a> · <a href="data/experiment-summary.json">Experiment summary</a></div>

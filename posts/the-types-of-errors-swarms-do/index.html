@@ -2,8 +2,8 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>The Types of Errors Swarms Do · Alok Kothari</title>
-<meta name="description" content="Reasoning, tool, handoff, scheduling, and recovery failures from our Enron swarm experiments—and what we learned from them.">
-<link rel="canonical" href="https://ak-ws.github.io/posts/the-types-of-errors-swarms-do/"><meta property="og:type" content="article"><meta property="og:title" content="The Types of Errors Swarms Do"><meta property="og:description" content="Reasoning, tool, handoff, scheduling, and recovery failures from our Enron swarm experiments—and what we learned from them."><meta property="og:url" content="https://ak-ws.github.io/posts/the-types-of-errors-swarms-do/"><meta property="og:image" content="https://ak-ws.github.io/assets/alok-kothari.png"><meta name="twitter:card" content="summary">
+<meta name="description" content="Practical considerations for building agent harnesses and swarms: goal retention, ownership, recovery, scheduling, and native retrieval failures.">
+<link rel="canonical" href="https://ak-ws.github.io/posts/the-types-of-errors-swarms-do/"><meta property="og:type" content="article"><meta property="og:title" content="The Types of Errors Swarms Do"><meta property="og:description" content="Practical considerations for building agent harnesses and swarms: goal retention, ownership, recovery, scheduling, and native retrieval failures."><meta property="og:url" content="https://ak-ws.github.io/posts/the-types-of-errors-swarms-do/"><meta property="og:image" content="https://ak-ws.github.io/assets/alok-kothari.png"><meta name="twitter:card" content="summary">
 <meta name="theme-color" content="#faf9f5">
 <link rel="stylesheet" href="/assets/site.css?v=3a8bc5a6a82c"><link rel="stylesheet" href="/assets/draft.css?v=b94c996f7a0b">
 </head><body>
@@ -12,69 +12,69 @@
 <main class="shell profile-page" id="main">
 <header class="article-header"><p class="kicker">Field notes / multi-agent systems</p>
 
-<h1>The Types of Errors Swarms Do</h1><div class="meta"><span>Alok Kothari</span><span><time datetime="2026-12-08">December 8, 2026</time></span><span>6 min read</span></div>
+<h1>The Types of Errors Swarms Do</h1><div class="meta"><span>Alok Kothari</span><span><time datetime="2026-12-08">December 8, 2026</time></span><span>Updated <time datetime="2026-12-09">December 9, 2026</time></span><span>6 min read</span></div>
 </header>
-<div class="article-layout"><article class="article"><p>A swarm can produce useful individual responses and still fail as a system. Our Enron experiments exposed errors in reasoning, tools, evidence handoff, scheduling, and recovery. Calling everything an “agent failure” hides what actually needs fixing. Some mistakes came from models; others came from the code and operational decisions surrounding them.</p>
-<p>This blog records mistakes we actually observed, their consequences, and the changes they motivated. It is separate from the main investigation blog. Proposed prevention measures are distinguished from fixes already tested.</p>
+<div class="article-layout"><article class="article"><p>A swarm can produce useful individual responses and still fail as a system. Our Enron experiments exposed reasoning, tool, handoff, scheduling and recovery failures. Calling every failure an agent mistake hides the part that needs repair.</p>
+<p>These are some things to take into consideration if you are building your own harness or designing agent swarms from the ground up. The examples are practical design considerations drawn from our own experiments.</p>
 <h2 id="errors-observed-so-far">Errors observed so far</h2>
 <div class="table-wrap" role="region" aria-label="Observed swarm errors" tabindex="0"><table>
 <thead>
 <tr>
-<th>Error type</th>
+<th>Error</th>
 <th>What happened</th>
-<th>Consequence and lesson</th>
+<th>Prevention</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><strong>The agreed goal disappears across iterations</strong></td>
-<td>The Enron investigation needed a clear end goal, discussed repeatedly, but that requirement was not consistently carried forward into later planning. Agents could describe the next task without explaining what the investigation ultimately had to deliver.</td>
-<td>Store a versioned mandate outside conversation history. Carry it into assignments, handoffs, reviews, and completion checks; preserve user-approved changes explicitly. Activity and intermediate artifacts are not substitutes for the intended result.</td>
+<td>The agreed goal disappears across iterations</td>
+<td>The need for a clear investigative end goal was discussed repeatedly but was not consistently carried into later planning and working instructions.</td>
+<td>Preserve a versioned mandate through assignments, handoffs and completion checks; intermediate activity must remain connected to the intended result.</td>
 </tr>
 <tr>
-<td><strong>Unfinished work without an owner</strong></td>
-<td>Four unresolved source-part tasks across three emails were left in review. The controller stopped without assigning a reviewer; two duplicate copies depended on those outcomes.</td>
-<td>Recording a problem is not the same as assigning work. Every unfinished item needs an owner, next action, and escalation deadline. Fifteen smaller single-task requests subsequently completed the remaining source work.</td>
+<td>Unfinished work without an owner</td>
+<td>Four source-part tasks across three emails were left in terminal review, with two duplicate copies waiting. The queue stopped without assigning a reviewer.</td>
+<td>Every unfinished item needs an owner, next action and escalation deadline; empty runnable queues are not completion.</td>
 </tr>
 <tr>
-<td><strong>Stale recovery overwrites success</strong></td>
-<td>Restart recovery replayed older cached failures and reopened <strong>31 completed tasks</strong>.</td>
-<td>Recovery must preserve newer successful states. We added a completed-task guard and a regression test, then restored those tasks from their successful saved responses without new API calls.</td>
+<td>Stale recovery overwrites success</td>
+<td>Cached old failures reopened 31 completed tasks.</td>
+<td>Completed-version guards and recovery regression tests; restore from successful receipts without rebilling.</td>
 </tr>
 <tr>
-<td><strong>Formatting becomes a research blocker</strong></td>
-<td>Usable responses triggered retries because acknowledgements or identifiers were formatted differently. Missing legacy-link annotations could reopen otherwise useful extraction work.</td>
-<td>Accept harmless formatting variations and preserve partial results. Keep unresolved annotation links separate from source extraction. Evidence references still need validation; tolerance must not turn unknown citations into support.</td>
+<td>Formatting becomes a research blocker</td>
+<td>Useful replies triggered repeated repair calls over acknowledgements and identifiers.</td>
+<td>Tolerate harmless variations while validating actual evidence handles.</td>
 </tr>
 <tr>
-<td><strong>Evidence lost during handoff</strong></td>
-<td>Reviewers lacked To/Cc headers that extractors had used. One reviewer consequently requested context that was already available in the original email.</td>
-<td>Give reviewers the relevant source context used for extraction. Distinguish being copied on an email from approving or participating in the underlying transaction.</td>
+<td>Evidence lost during handoff</td>
+<td>Reviewers lacked To/Cc headers extractors had used.</td>
+<td>Pass relevant source context and distinguish recipient roles from approval.</td>
 </tr>
 <tr>
-<td><strong>The wrong material reaches the model</strong></td>
-<td>Encoded attachments inside bounced emails were treated as readable evidence. Three copies of a returned-mail message were each split into 154 tasks. Requests touching those copies totalled <strong>1,012 calls</strong>, with <strong>$0.94729540 confirmed</strong>.</td>
-<td>Parse source formats before dispatch. Separate readable MIME text, binary attachments, calendar records, and contact lists. The call/cost figures overlap other pilot totals and must not be counted as additional spending.</td>
+<td>Wrong material reaches the model</td>
+<td>Nested bounced emails included encoded attachments; requests touching three copies totalled 1,012 calls in the first pilot. This is an overlapping subset, not additional spending.</td>
+<td>MIME/typed-record preprocessing and context-aware duplicate reuse.</td>
 </tr>
 <tr>
-<td><strong>Ambiguity becomes false precision</strong></td>
-<td>An extractor converted “next Thurs.” into a specific date, although the source allowed more than one interpretation. A reviewer also confused an email send date with an article publication date.</td>
-<td>Preserve relative phrases and uncertainty. Keep send dates, quoted-message dates, publication dates, and described event dates separate.</td>
+<td>Ambiguity becomes false precision</td>
+<td>'Next Thursday' was assigned a calendar date despite ambiguity.</td>
+<td>Preserve qualifications instead of guessing.</td>
 </tr>
 <tr>
-<td><strong>Tool boundaries corrupt valid inputs</strong></td>
-<td>Python’s universal-newline reading converted CRLF to LF, causing intact request files to fail checksum checks. Separately, a surrogate-escaped byte in a raw header caused a UTF-8 encoding exception and halted the controller.</td>
-<td>Test realistic encodings and line endings. Preserve original bytes and hashes; use explicitly derived readable representations where necessary. A local tool error must not consume a model’s semantic retry allowance.</td>
+<td>Tool boundaries damage inputs</td>
+<td>CRLF normalization failed checksums on intact files; malformed header bytes stopped extraction.</td>
+<td>Test real encodings/newlines and complete execution paths.</td>
 </tr>
 <tr>
-<td><strong>Scheduling wastes elapsed time</strong></td>
-<td>We used <strong>10 Python preparation workers</strong>, but waited for all batches before starting six API callers. The preparation workers were ordinary processes, not model agents.</td>
-<td>With valid credentials, start consumers after a small validated backlog is ready and overlap preparation with submission. This improvement is recorded for the next run; its speedup has not been benchmarked. The credential was unavailable during preparation, so that was also a separate constraint on this run.</td>
+<td>Scheduling wastes elapsed time</td>
+<td>Ten Python preparation workers finished all batches before six API callers started.</td>
+<td>Start callers after a small backlog, then overlap production and consumption. Credentials were separately unavailable during that preparation run.</td>
 </tr>
 <tr>
-<td><strong>Credential failures halt unattended work</strong></td>
-<td>OpenRouter returned HTTP 401, stopping paid processing until we checked it manually and configured a replacement key.</td>
-<td>Distinguish authentication failure from source or model failure. Preserve queued work, alert the operator, and resume only after validation. HTTP 401 established rejection of the key, not whether it had expired or been revoked.</td>
+<td>Authentication failure halts work silently</td>
+<td>An invalid OpenRouter key stopped paid dispatch until a manual check.</td>
+<td>Central failure capture, visible alerts, explicit credential blockers and safe resume.</td>
 </tr>
 </tbody>
 </table></div>
@@ -84,16 +84,20 @@
 <p>The current agreed endpoint is to investigate the Enron collapse and financial irregularities, determine what happened and who did what, and produce evidence-assessed proposed charges with counterevidence, missing elements, and uncertainty explicit. Comparing the result against historical charges belongs to a separate evaluation. This describes the current mandate, not a claim that every earlier version used the same endpoint.</p>
 <p>The proposed safeguard is a durable, versioned mandate, with a short relevant statement included in each assignment and handoff. The coordinator should check how a task advances the mandate; reviewers should assess completion against it. User-approved changes should update that record explicitly rather than being reconstructed from memory. Discovery can still explore incomplete leads, and evidence may establish an ordinary explanation or fail to support a charge. A clear goal must not become pressure to invent wrongdoing.</p>
 <p>A prevention test should simulate a long sequence of revisions and a fresh-agent handoff: can the agent recover the latest approved objective and explain how its next action serves it? This safeguard is proposed for the next swarm implementation; it is not claimed as an already tested capability.</p>
-<h2 id="the-queue-lesson">The queue lesson</h2>
-<p>Agents and controllers can appear idle when remaining work has no defined route forward. In our case, the system did not need another broad investigation. It needed an explicit disposition for a few unresolved source tasks.</p>
-<p>Each unfinished item should lead to one of four actions: retry after a known delay, split into a smaller task, assign a reviewer, or report a genuine external blocker. An empty runnable queue is not completion when deferred or review work remains.</p>
-<p>Technical failure and research disposition must also stay separate. A timeout does not refute a hypothesis. A parser failure does not establish that an email contains no event. A debugger can repair execution; an investigator or reviewer must decide whether an explanation is unsupported, exhausted, or worth extending.</p>
-<h2 id="what-to-retain-for-each-future-entry">What to retain for each future entry</h2>
-<p>For every incident, record the symptom, responsible layer, root cause, measured impact, recovery, and regression test. Preserve unsuccessful attempts and uncertainty rather than rewriting the history as if the first version worked. Where a proposed improvement has not been tested, say so.</p>
-<p>The Stages 3–7 pilot should reuse these incidents as failure-injection scenarios: missing context, malformed replies, line-ending changes, stale cached failures, unavailable credentials, a queue with unfinished work but no active owner, and loss of the agreed objective across a long handoff. Centralized callbacks, automatic diagnostics, monitoring, and the Mac Codex relay are planned capabilities, not completed features at this checkpoint.</p>
+<p>Each expanded entry should record the failure layer, reproduction, measured impact, fix, regression test and recurrence. Processing counts are not proof of factual or legal accuracy. These cases will become failure-injection tests for the new supervised investigation pilot.</p>
+<h2 id="scheduling-boundaries-are-not-failures">Scheduling boundaries are not failures</h2>
+<p>The first live pilot exposed two controller/tool mistakes: the coordinator tried to assign a source-discovery job to an investigation-only worker, and a six-call scheduling boundary raised an exception despite saved partial progress. Role guards correctly prevented an invalid assignment, but the coordinator lacked explicit capabilities and treated rejection as a system failure. We now expose allowed stages and return eligible workers as a normal declined assignment without changing the job. Six-call work slices now yield a pending continuation with saved conversation/round and clear the technical retry count; they do not create a failure. The pilot deadline and spending cap remain unchanged. We paused and drained the run, preserved source records, findings and request receipts, and tested resumption across two six-call slices plus role rejection without an incident. All 63 tests pass. Lesson: cooperative scheduling boundaries and correctable model tool choices must not masquerade as failed research or consume technical recovery retries.</p>
+<h2 id="python-workers-are-not-native-threads">Python workers are not native threads</h2>
+<p>The native error was traced to an ineffective thread limit. A fresh Runpod process reported 128 CPUs and FAISS/OpenMP's default of 128 threads. Setting the limit to two in the main thread left four Python worker probes at 128 each: the setting did not constrain other calling threads. The original code applied this limit only while loading the shared index, so later workers could start oversized native pools. This provides a concrete oversubscription mechanism consistent with the repeated BLAS allocation errors and SIGSEGVs; no claim is made that we reproduced every detail of the original native crash.</p>
+<p>The investigation package now sets OpenBLAS/OpenMP/MKL and related numerical environment limits to one before numerical imports. Every vector-search call explicitly sets FAISS's limit in its own calling thread. Loading and querying the shared index is serialized by a lock. Model/API workers remain concurrent. Child processes enable Python fault tracing to improve native-crash diagnostics. Source email data, embeddings, findings, summaries and request receipts are unchanged.</p>
+<p>All 68 tests passed on Runpod, including fresh-process worker defaults with deliberately oversized inherited environment settings and 32 deterministic searches across eight workers that attempt to reset OpenMP to 128. An additional offline test used the real 886,044-vector, 1,536-dimensional index: 24 searches across eight concurrent callers; all results identical, every worker at one native thread, 14.84 seconds after index load, 5,280.95 MiB peak RSS, zero paid calls. Index load and initial search took 24.69 seconds. The measurements come from retained regression and offline-acceptance receipts. Aggregate results are included in the companion summary.</p>
+<p>Lesson: constrain native numerical concurrency in every calling thread and before library initialization. A Python worker count is not a native thread count. Test actual parallel retrieval against the real index before launching the model swarm; pure mocked model/tool tests cannot detect a BLAS/OpenMP process crash.</p>
+<h2 id="applying-these-lessons-to-your-own-harness">Applying these lessons to your own harness</h2>
+<p>When designing a swarm from the ground up, decide how it will preserve the goal, own unfinished work, pass evidence between agents, distinguish a normal pause from a failure, and recover without undoing success. Test these paths with real source formats and realistic parallel retrieval before scaling the model calls.</p>
+<p>The prevention column describes a mix of implemented fixes and design requirements. The reported tests demonstrate specific software behavior; they do not establish that the investigation is factually or legally correct. A scheduling fix, for example, does not validate the hypothesis being investigated.</p>
 <h2 id="evidence-and-scope">Evidence and scope</h2>
-<p>The examples above come from retained source inspections, API receipts, task histories, and the experiment journal. The original research artifacts remain private. A <a href="data/experiment-summary.json">companion summary</a> records the aggregate figures used in this article; it is an extracted summary, not an independent audit.</p>
-<p>At the final foundation checkpoint, all <strong>109,886 selected email outcomes</strong> were resolved, with <strong>102,833 active observations</strong>. The ledger recorded <strong>$21.83332310 confirmed</strong> and <strong>$1.51670004 unresolved reservations</strong>. These are processing and source-linkage results, not proof that every model interpretation is correct. Historical charges remain separate evaluation material, not investigation-agent inputs. These retrospective lessons are kept separate from the evidence supplied to investigating agents.</p>
+<p>These examples come from retained experiment journals, source inspections, request receipts and regression results. The original research artifacts remain private. A <a href="data/experiment-summary.json">companion summary</a> contains the aggregate measurements used here.</p>
+<p>The foundation-processing checkpoint resolved 109,886 selected email outcomes and retained 102,833 active observations. Its ledger recorded $21.83332310 confirmed and $1.51670004 unresolved reservations. Those are foundation-stage figures, not the cumulative cost of subsequent investigation pilots. Reservations are not confirmed spending. Historical charges remain separate evaluation material rather than input to the investigating agents.</p>
 
 <div class="source-note">Experiment notes. <a href="article.md">Markdown source</a> · <a href="data/experiment-summary.json">Experiment summary</a></div>
 </article><aside class="author-sidebar" aria-label="About Alok Kothari">
@@ -101,6 +105,6 @@
 <img class="author-photo" src="/assets/alok-kothari.png" alt="Alok Kothari" width="208" height="260" decoding="async">
 <h2 id="author-name" class="author-name">Alok Kothari</h2>
 <nav class="author-social" aria-label="Alok Kothari profiles"><a href="https://www.linkedin.com/in/alokkothari/">LinkedIn ↗</a><a href="https://github.com/ak-ws">GitHub ↗</a></nav>
-</section><nav class="author-toc" aria-label="On this page"><strong>In these notes</strong><ul><li><a href="#errors-observed-so-far">Errors observed so far</a></li><li><a href="#the-objective-must-survive-the-conversation">The objective must survive the conversation</a></li><li><a href="#the-queue-lesson">The queue lesson</a></li><li><a href="#what-to-retain-for-each-future-entry">What to retain for each future entry</a></li><li><a href="#evidence-and-scope">Evidence and scope</a></li></ul></nav></aside></div>
-</main><footer class="shell foot">Alok Kothari · Experiments and research notes.<br><a href="https://ak-ws.github.io/">Website</a> · <a href="https://x.com/ametaheuristic">X</a> · <a href="https://www.linkedin.com/in/alokkothari/">LinkedIn</a><br>Published December 8, 2026.</footer>
+</section><nav class="author-toc" aria-label="On this page"><strong>In these notes</strong><ul><li><a href="#errors-observed-so-far">Errors observed so far</a></li><li><a href="#the-objective-must-survive-the-conversation">The objective must survive the conversation</a></li><li><a href="#scheduling-boundaries-are-not-failures">Scheduling boundaries are not failures</a></li><li><a href="#python-workers-are-not-native-threads">Python workers are not native threads</a></li><li><a href="#applying-these-lessons-to-your-own-harness">Applying these lessons to your own harness</a></li><li><a href="#evidence-and-scope">Evidence and scope</a></li></ul></nav></aside></div>
+</main><footer class="shell foot">Alok Kothari · Experiments and research notes.<br><a href="https://ak-ws.github.io/">Website</a> · <a href="https://x.com/ametaheuristic">X</a> · <a href="https://www.linkedin.com/in/alokkothari/">LinkedIn</a><br>Published December 8, 2026. Updated December 9, 2026.</footer>
 </body></html>

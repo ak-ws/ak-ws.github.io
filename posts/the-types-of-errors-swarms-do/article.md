@@ -1,24 +1,23 @@
 # The Types of Errors Swarms Do
 
+A swarm can produce useful individual responses and still fail as a system. Our Enron experiments exposed reasoning, tool, handoff, scheduling and recovery failures. Calling every failure an agent mistake hides the part that needs repair.
 
-A swarm can produce useful individual responses and still fail as a system. Our Enron experiments exposed errors in reasoning, tools, evidence handoff, scheduling, and recovery. Calling everything an “agent failure” hides what actually needs fixing. Some mistakes came from models; others came from the code and operational decisions surrounding them.
-
-This blog records mistakes we actually observed, their consequences, and the changes they motivated. It is separate from the main investigation blog. Proposed prevention measures are distinguished from fixes already tested.
+These are some things to take into consideration if you are building your own harness or designing agent swarms from the ground up. The examples are practical design considerations drawn from our own experiments.
 
 ## Errors observed so far
 
-| Error type | What happened | Consequence and lesson |
+| Error | What happened | Prevention |
 |---|---|---|
-| **The agreed goal disappears across iterations** | The Enron investigation needed a clear end goal, discussed repeatedly, but that requirement was not consistently carried forward into later planning. Agents could describe the next task without explaining what the investigation ultimately had to deliver. | Store a versioned mandate outside conversation history. Carry it into assignments, handoffs, reviews, and completion checks; preserve user-approved changes explicitly. Activity and intermediate artifacts are not substitutes for the intended result. |
-| **Unfinished work without an owner** | Four unresolved source-part tasks across three emails were left in review. The controller stopped without assigning a reviewer; two duplicate copies depended on those outcomes. | Recording a problem is not the same as assigning work. Every unfinished item needs an owner, next action, and escalation deadline. Fifteen smaller single-task requests subsequently completed the remaining source work. |
-| **Stale recovery overwrites success** | Restart recovery replayed older cached failures and reopened **31 completed tasks**. | Recovery must preserve newer successful states. We added a completed-task guard and a regression test, then restored those tasks from their successful saved responses without new API calls. |
-| **Formatting becomes a research blocker** | Usable responses triggered retries because acknowledgements or identifiers were formatted differently. Missing legacy-link annotations could reopen otherwise useful extraction work. | Accept harmless formatting variations and preserve partial results. Keep unresolved annotation links separate from source extraction. Evidence references still need validation; tolerance must not turn unknown citations into support. |
-| **Evidence lost during handoff** | Reviewers lacked To/Cc headers that extractors had used. One reviewer consequently requested context that was already available in the original email. | Give reviewers the relevant source context used for extraction. Distinguish being copied on an email from approving or participating in the underlying transaction. |
-| **The wrong material reaches the model** | Encoded attachments inside bounced emails were treated as readable evidence. Three copies of a returned-mail message were each split into 154 tasks. Requests touching those copies totalled **1,012 calls**, with **$0.94729540 confirmed**. | Parse source formats before dispatch. Separate readable MIME text, binary attachments, calendar records, and contact lists. The call/cost figures overlap other pilot totals and must not be counted as additional spending. |
-| **Ambiguity becomes false precision** | An extractor converted “next Thurs.” into a specific date, although the source allowed more than one interpretation. A reviewer also confused an email send date with an article publication date. | Preserve relative phrases and uncertainty. Keep send dates, quoted-message dates, publication dates, and described event dates separate. |
-| **Tool boundaries corrupt valid inputs** | Python’s universal-newline reading converted CRLF to LF, causing intact request files to fail checksum checks. Separately, a surrogate-escaped byte in a raw header caused a UTF-8 encoding exception and halted the controller. | Test realistic encodings and line endings. Preserve original bytes and hashes; use explicitly derived readable representations where necessary. A local tool error must not consume a model’s semantic retry allowance. |
-| **Scheduling wastes elapsed time** | We used **10 Python preparation workers**, but waited for all batches before starting six API callers. The preparation workers were ordinary processes, not model agents. | With valid credentials, start consumers after a small validated backlog is ready and overlap preparation with submission. This improvement is recorded for the next run; its speedup has not been benchmarked. The credential was unavailable during preparation, so that was also a separate constraint on this run. |
-| **Credential failures halt unattended work** | OpenRouter returned HTTP 401, stopping paid processing until we checked it manually and configured a replacement key. | Distinguish authentication failure from source or model failure. Preserve queued work, alert the operator, and resume only after validation. HTTP 401 established rejection of the key, not whether it had expired or been revoked. |
+| The agreed goal disappears across iterations | The need for a clear investigative end goal was discussed repeatedly but was not consistently carried into later planning and working instructions. | Preserve a versioned mandate through assignments, handoffs and completion checks; intermediate activity must remain connected to the intended result. |
+| Unfinished work without an owner | Four source-part tasks across three emails were left in terminal review, with two duplicate copies waiting. The queue stopped without assigning a reviewer. | Every unfinished item needs an owner, next action and escalation deadline; empty runnable queues are not completion. |
+| Stale recovery overwrites success | Cached old failures reopened 31 completed tasks. | Completed-version guards and recovery regression tests; restore from successful receipts without rebilling. |
+| Formatting becomes a research blocker | Useful replies triggered repeated repair calls over acknowledgements and identifiers. | Tolerate harmless variations while validating actual evidence handles. |
+| Evidence lost during handoff | Reviewers lacked To/Cc headers extractors had used. | Pass relevant source context and distinguish recipient roles from approval. |
+| Wrong material reaches the model | Nested bounced emails included encoded attachments; requests touching three copies totalled 1,012 calls in the first pilot. This is an overlapping subset, not additional spending. | MIME/typed-record preprocessing and context-aware duplicate reuse. |
+| Ambiguity becomes false precision | 'Next Thursday' was assigned a calendar date despite ambiguity. | Preserve qualifications instead of guessing. |
+| Tool boundaries damage inputs | CRLF normalization failed checksums on intact files; malformed header bytes stopped extraction. | Test real encodings/newlines and complete execution paths. |
+| Scheduling wastes elapsed time | Ten Python preparation workers finished all batches before six API callers started. | Start callers after a small backlog, then overlap production and consumption. Credentials were separately unavailable during that preparation run. |
+| Authentication failure halts work silently | An invalid OpenRouter key stopped paid dispatch until a manual check. | Central failure capture, visible alerts, explicit credential blockers and safe resume. |
 
 ## The objective must survive the conversation
 
@@ -32,22 +31,33 @@ The proposed safeguard is a durable, versioned mandate, with a short relevant st
 
 A prevention test should simulate a long sequence of revisions and a fresh-agent handoff: can the agent recover the latest approved objective and explain how its next action serves it? This safeguard is proposed for the next swarm implementation; it is not claimed as an already tested capability.
 
-## The queue lesson
+Each expanded entry should record the failure layer, reproduction, measured impact, fix, regression test and recurrence. Processing counts are not proof of factual or legal accuracy. These cases will become failure-injection tests for the new supervised investigation pilot.
 
-Agents and controllers can appear idle when remaining work has no defined route forward. In our case, the system did not need another broad investigation. It needed an explicit disposition for a few unresolved source tasks.
 
-Each unfinished item should lead to one of four actions: retry after a known delay, split into a smaller task, assign a reviewer, or report a genuine external blocker. An empty runnable queue is not completion when deferred or review work remains.
+## Scheduling boundaries are not failures
 
-Technical failure and research disposition must also stay separate. A timeout does not refute a hypothesis. A parser failure does not establish that an email contains no event. A debugger can repair execution; an investigator or reviewer must decide whether an explanation is unsupported, exhausted, or worth extending.
+The first live pilot exposed two controller/tool mistakes: the coordinator tried to assign a source-discovery job to an investigation-only worker, and a six-call scheduling boundary raised an exception despite saved partial progress. Role guards correctly prevented an invalid assignment, but the coordinator lacked explicit capabilities and treated rejection as a system failure. We now expose allowed stages and return eligible workers as a normal declined assignment without changing the job. Six-call work slices now yield a pending continuation with saved conversation/round and clear the technical retry count; they do not create a failure. The pilot deadline and spending cap remain unchanged. We paused and drained the run, preserved source records, findings and request receipts, and tested resumption across two six-call slices plus role rejection without an incident. All 63 tests pass. Lesson: cooperative scheduling boundaries and correctable model tool choices must not masquerade as failed research or consume technical recovery retries.
 
-## What to retain for each future entry
 
-For every incident, record the symptom, responsible layer, root cause, measured impact, recovery, and regression test. Preserve unsuccessful attempts and uncertainty rather than rewriting the history as if the first version worked. Where a proposed improvement has not been tested, say so.
+## Python workers are not native threads
 
-The Stages 3–7 pilot should reuse these incidents as failure-injection scenarios: missing context, malformed replies, line-ending changes, stale cached failures, unavailable credentials, a queue with unfinished work but no active owner, and loss of the agreed objective across a long handoff. Centralized callbacks, automatic diagnostics, monitoring, and the Mac Codex relay are planned capabilities, not completed features at this checkpoint.
+The native error was traced to an ineffective thread limit. A fresh Runpod process reported 128 CPUs and FAISS/OpenMP's default of 128 threads. Setting the limit to two in the main thread left four Python worker probes at 128 each: the setting did not constrain other calling threads. The original code applied this limit only while loading the shared index, so later workers could start oversized native pools. This provides a concrete oversubscription mechanism consistent with the repeated BLAS allocation errors and SIGSEGVs; no claim is made that we reproduced every detail of the original native crash.
+
+The investigation package now sets OpenBLAS/OpenMP/MKL and related numerical environment limits to one before numerical imports. Every vector-search call explicitly sets FAISS's limit in its own calling thread. Loading and querying the shared index is serialized by a lock. Model/API workers remain concurrent. Child processes enable Python fault tracing to improve native-crash diagnostics. Source email data, embeddings, findings, summaries and request receipts are unchanged.
+
+All 68 tests passed on Runpod, including fresh-process worker defaults with deliberately oversized inherited environment settings and 32 deterministic searches across eight workers that attempt to reset OpenMP to 128. An additional offline test used the real 886,044-vector, 1,536-dimensional index: 24 searches across eight concurrent callers; all results identical, every worker at one native thread, 14.84 seconds after index load, 5,280.95 MiB peak RSS, zero paid calls. Index load and initial search took 24.69 seconds. The measurements come from retained regression and offline-acceptance receipts. Aggregate results are included in the companion summary.
+
+Lesson: constrain native numerical concurrency in every calling thread and before library initialization. A Python worker count is not a native thread count. Test actual parallel retrieval against the real index before launching the model swarm; pure mocked model/tool tests cannot detect a BLAS/OpenMP process crash.
+
+
+## Applying these lessons to your own harness
+
+When designing a swarm from the ground up, decide how it will preserve the goal, own unfinished work, pass evidence between agents, distinguish a normal pause from a failure, and recover without undoing success. Test these paths with real source formats and realistic parallel retrieval before scaling the model calls.
+
+The prevention column describes a mix of implemented fixes and design requirements. The reported tests demonstrate specific software behavior; they do not establish that the investigation is factually or legally correct. A scheduling fix, for example, does not validate the hypothesis being investigated.
 
 ## Evidence and scope
 
-The examples above come from retained source inspections, API receipts, task histories, and the experiment journal. The original research artifacts remain private. A [companion summary](data/experiment-summary.json) records the aggregate figures used in this article; it is an extracted summary, not an independent audit.
+These examples come from retained experiment journals, source inspections, request receipts and regression results. The original research artifacts remain private. A [companion summary](data/experiment-summary.json) contains the aggregate measurements used here.
 
-At the final foundation checkpoint, all **109,886 selected email outcomes** were resolved, with **102,833 active observations**. The ledger recorded **$21.83332310 confirmed** and **$1.51670004 unresolved reservations**. These are processing and source-linkage results, not proof that every model interpretation is correct. Historical charges remain separate evaluation material, not investigation-agent inputs. These retrospective lessons are kept separate from the evidence supplied to investigating agents.
+The foundation-processing checkpoint resolved 109,886 selected email outcomes and retained 102,833 active observations. Its ledger recorded $21.83332310 confirmed and $1.51670004 unresolved reservations. Those are foundation-stage figures, not the cumulative cost of subsequent investigation pilots. Reservations are not confirmed spending. Historical charges remain separate evaluation material rather than input to the investigating agents.

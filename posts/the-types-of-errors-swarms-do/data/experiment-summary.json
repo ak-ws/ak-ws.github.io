@@ -37,5 +37,27 @@
     "accounting_note": "Overlapping subset of pilot totals, not additional spending."
   },
   "publication_status": "published",
-  "provenance": "Extracted from retained experiment verification and audit records; original research artifacts remain private."
+  "provenance": "Extracted from retained experiment verification and audit records; original research artifacts remain private.",
+  "native_search_regression": {
+    "at": "2026-12-10T01:48:01.512822+00:00",
+    "workers": 8,
+    "searches": 24,
+    "index_vectors": 886044,
+    "dimensions": 1536,
+    "load_and_first_search_seconds": 24.692134935990907,
+    "concurrent_wall_seconds": 14.840637079963926,
+    "max_rss_mb": 5280.94921875,
+    "matching_results": true,
+    "worker_thread_limits": [
+      1
+    ],
+    "paid_calls": 0
+  },
+  "native_search_offline_tests": {
+    "passed": true,
+    "tests": 68,
+    "scope": "Fixtures and mocked model gateways, plus native vector-search regression; not a claim of factual or legal accuracy."
+  },
+  "scope_note": "Top-level processing/budget figures describe the foundation checkpoint; subsequent pilot test and retrieval measurements are reported separately.",
+  "updated_on": "2026-12-09"
 }
