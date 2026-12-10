@@ -1,5 +1,9 @@
 # The Types of Errors Swarms Do
 
+We’re building an agent swarm to investigate possible financial wrongdoing in Enron’s public corpus of 517,389 emails. Agents search the evidence, test competing explanations, and build accounts of who did what. The aim is source-backed narratives and proposed charges, with historical charges reserved for a separate evaluation. This post covers failures encountered while building and testing the system.
+
+It was a multi-step experiment: the swarm was the biggest stage, and the parsing, indexing, and evidence preparation that came before it could fail too.
+
 A swarm can produce useful individual responses and still fail as a system. Our Enron experiments exposed reasoning, tool, handoff, scheduling and recovery failures. Calling every failure an agent mistake hides the part that needs repair.
 
 These are some things to take into consideration if you are building your own harness or designing agent swarms from the ground up. The examples are practical design considerations drawn from our own experiments.
