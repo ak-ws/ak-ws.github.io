@@ -28,6 +28,17 @@ def site_navigation(active="professional"):
     )
 
 
+def comments_section():
+    return '''<section class="comments" aria-labelledby="comments-title">
+<h2 id="comments-title">Comments</h2>
+<p>Join the conversation with your GitHub account.</p>
+<button class="comments-load" type="button" data-load-comments>Load comments</button>
+<p class="comments-status" role="status"></p>
+<div class="comments-thread"></div>
+<noscript><p>Enable JavaScript to load comments, or <a href="https://github.com/ak-ws/ak-ws.github.io/issues">view the discussions on GitHub</a>.</p></noscript>
+</section>'''
+
+
 def author_sidebar(toc="", toc_title="In these notes", download=""):
     navigation = ""
     if toc:

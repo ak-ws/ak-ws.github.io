@@ -5,7 +5,7 @@ import html
 import re
 
 from markdown_it import MarkdownIt
-from site_components import author_sidebar, stylesheet_url, site_navigation
+from site_components import author_sidebar, stylesheet_url, site_navigation, comments_section
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -73,8 +73,8 @@ def build(slug, published=False):
 <div class="article-layout"><article class="article">{body}
 <div class="source-note">{source_note} <a href="article.md">Markdown source</a> · <a href="data/experiment-summary.json">Experiment summary</a></div>
 </article>{author_sidebar(toc)}</div>
-</main><footer class="shell foot">Alok Kothari · Experiments and research notes.<br><a href="https://ak-ws.github.io/">Website</a> · <a href="https://x.com/ametaheuristic">X</a> · <a href="https://www.linkedin.com/in/alokkothari/">LinkedIn</a><br>{footer_note}</footer>
-</body></html>'''
+{comments_section() if published else ''}</main><footer class="shell foot">Alok Kothari · Experiments and research notes.<br><a href="https://ak-ws.github.io/">Website</a> · <a href="https://x.com/ametaheuristic">X</a> · <a href="https://www.linkedin.com/in/alokkothari/">LinkedIn</a><br>{footer_note}</footer>
+{'<script src="/assets/comments.js" defer></script>' if published else ''}</body></html>'''
     (folder / "index.html").write_text(result)
     print(f"Built {'published article' if published else 'local draft'}: /{'posts' if published else 'drafts'}/{slug}/ ({minutes} min read)")
 

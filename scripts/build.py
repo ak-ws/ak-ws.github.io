@@ -2,7 +2,7 @@
 from pathlib import Path
 import html,re,json,hashlib
 from markdown_it import MarkdownIt
-from site_components import author_sidebar, stylesheet_url, site_navigation
+from site_components import author_sidebar, stylesheet_url, site_navigation, comments_section
 from build_draft import build as build_swarm_article
 ROOT=Path(__file__).resolve().parents[1]
 SLUG='when-llms-failed-at-traffic-control'
@@ -22,11 +22,12 @@ body=body.replace('<table>','<div class="table-wrap" role="region" aria-label="E
 nav=site_navigation()
 foot='<footer class="shell foot">Alok Kothari · Experiments and research notes.<br>Published December 8, 2026.</footer>'
 def page(title,description,path,content,article=False):
+ content=content.replace('</main>',comments_section()+'</main>')
  url=URL+path
  navigation=site_navigation('personal' if path.startswith('/personal/') else 'professional')
  social_image=URL+('/assets/alok-kothari.png' if path.startswith('/personal/') else f'/posts/{SLUG}/figures/early-comparison.png')
  return f'''<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{html.escape(title)} · Alok Kothari</title><meta name="description" content="{html.escape(description,quote=True)}"><meta name="theme-color" content="#faf9f5"><link rel="canonical" href="{url}"><link rel="stylesheet" href="{stylesheet_url('site.css')}"><meta property="og:type" content="{'article' if article else 'website'}"><meta property="og:title" content="{html.escape(title,quote=True)}"><meta property="og:description" content="{html.escape(description,quote=True)}"><meta property="og:url" content="{url}"><meta property="og:image" content="{social_image}"><meta name="twitter:card" content="summary_large_image"></head><body>{navigation}{content}{foot}</body></html>'''
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{html.escape(title)} · Alok Kothari</title><meta name="description" content="{html.escape(description,quote=True)}"><meta name="theme-color" content="#faf9f5"><link rel="canonical" href="{url}"><link rel="stylesheet" href="{stylesheet_url('site.css')}"><meta property="og:type" content="{'article' if article else 'website'}"><meta property="og:title" content="{html.escape(title,quote=True)}"><meta property="og:description" content="{html.escape(description,quote=True)}"><meta property="og:url" content="{url}"><meta property="og:image" content="{social_image}"><meta name="twitter:card" content="summary_large_image"></head><body>{navigation}{content}{foot}<script src="/assets/comments.js" defer></script></body></html>'''
 desc='A negative result from multi-agent traffic control: PPO, GRPO, whiteboards, and why simple baselines kept winning.'
 toc=''.join(f'<li><a href="#{a}">{t}</a></li>' for a,t in headings)
 download='<div class="download"><a href="data/early-comparison.csv">Download the early results ↓</a></div>'

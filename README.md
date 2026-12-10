@@ -43,3 +43,12 @@ The draft is unlisted, marked `noindex`, and excluded from the public homepage a
 sitemap. To publish a reviewed draft, promote its article and public-safe data to
 `posts/`, then add it to the main build. Draft flags alone do not make a static
 file private if it is deliberately deployed.
+
+## Comments
+
+Public pages use click-to-load Utterances comments, matched by pathname.
+No third-party comment script loads until the reader clicks **Load comments**.
+Readers sign in with GitHub; comments are stored in this repository's Issues.
+The repository owner must install https://github.com/apps/utterances for
+`ak-ws/ak-ws.github.io` before commenting will work. Keep Issues enabled.
+Local article drafts do not include the comment widget.
