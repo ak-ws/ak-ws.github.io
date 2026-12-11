@@ -68,3 +68,13 @@ on pause, end, page hide or tab hide, excluding seeking over unwatched content.
 These are approximate browser measurements, not certified audience counts;
 replayed segments in the same page visit are not counted twice. No playback
 recordings, GitHub account details, or personal identifiers are sent by our code.
+
+## Parks case study
+
+Published article: `/posts/parks-prompt-case-study/`. Its Markdown, rendered
+numerical appendix and seven original data files are stored together in that
+directory. `scripts/build_parks.py` renders both pages as part of the main build.
+The article covers fixed-weight inference and rescoring, with 16 matched
+single-token comparisons, 12 full-distribution pairs and 16 Transformers replays
+kept distinct. `publication-manifest.json` records source and download hashes.
+Private review scripts and research controls are excluded from the publication.

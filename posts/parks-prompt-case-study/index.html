@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How likely is the next word when Qwen reads the same passage twice? · Alok Kothari</title><meta name="description" content="Fixed-weight Qwen scoring differences: 90 Parks responses, explicit request geometry, and separate single-token and full-vocabulary comparisons.">
+<link rel="canonical" href="https://ak-ws.github.io/posts/parks-prompt-case-study/"><meta property="og:type" content="article"><meta property="og:title" content="How likely is the next word when Qwen reads the same passage twice?">
+<meta property="og:description" content="Fixed-weight Qwen scoring differences: 90 Parks responses, explicit request geometry, and separate single-token and full-vocabulary comparisons."><meta property="og:url" content="https://ak-ws.github.io/posts/parks-prompt-case-study/">
+<meta property="og:image" content="https://ak-ws.github.io/assets/alok-kothari.png"><meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#faf9f5"><link rel="stylesheet" href="/assets/site.css?v=bc73ae78bd13">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="f1f34afb-d0a1-4862-876b-9727e931cdfb" data-domains="ak-ws.github.io"></script><script defer src="/assets/analytics.js"></script></head><body><a class="skip" href="#main">Skip to content</a><div class="shell"><nav class="nav" aria-label="Main"><a class="name" href="/">Alok Kothari</a><div class="links" aria-label="Writing sections"><a href="/" aria-current="true">Professional</a><a href="/personal/">Personal</a></div></nav></div>
+<main class="shell profile-page" id="main"><header class="article-header"><p class="kicker">Case study / model execution</p>
+<h1>How likely is the next word when Qwen reads the same passage twice?</h1><div class="meta"><span>Alok Kothari</span><span><time datetime="2026-12-11">December 11, 2026</time></span><span>11 min read</span></div></header>
+<div class="article-layout"><article class="article"><p>The rabbit hole started with a sanity check: with model weights held fixed, does rescoring the same token IDs reproduce the probabilities recorded during generation?</p>
+<p>We used one prompt as a test fixture: “Explain why cities need parks. Discuss trees, health, and public space.” We repeated and trimmed its token IDs to make inputs of different lengths, then varied the engine, batch size, and seed. That produced 90 responses from one prompt family. Across 3,012 sampled tokens, about 6% had rescoring-to-generation probability ratios outside 0.8–1.2. Most differences were small. A few were startling.</p>
+<p>The observation that pulled us in: we replayed one difficult case in Transformers itself. With cached decoding, it gave the next token “ are” (ID 513, including the leading space) an 86.2% chance when the request ran alone and about 0.0006% when it ran in a batch of four. The weights and preceding tokens were fixed. When Transformers scored the whole sequence in parallel, it gave that token about 78% in either batch. That raised a more basic question: why could one engine disagree this much with itself?</p>
+<p>Each check gave us a reason to do one more.</p>
+<p><strong>Could the neighboring text explain it?</strong> In the Transformers test, we put four identical copies of the prefix in one batch. Compared with processing one copy alone, the probability of “ are” fell from <strong>86.22174% alone</strong> to <strong>0.000570%–0.000709%</strong> across the four rows and three repeats. In the first repeat, the four probabilities were 0.000570%, 0.000570%, 0.000570%, and 0.000669%. Then we kept the request in the same batch position and changed its companions. In that control, the largest shift was 0.219 nats. The large drop survived even when every neighboring word was identical. <a href="parks-data/hf-row-layout.json">Recorded singleton and duplicate-row scores</a></p>
+<p><strong>Which requests did the GPU actually process together?</strong> In one vLLM trial we submitted three copies of the same 263-token prefix. The scheduler processed <strong>request 5 alone</strong> and <strong>requests 6 and 7 together</strong>. All three emitted “ trees” (token 12052, including the leading space). Request 5 assigned “ trees” a <strong>17.42146%</strong> probability. Requests 6 and 7 each assigned it <strong>55.42365%</strong>. Calling this a “batch of three” would hide the difference we were trying to explain. <a href="parks-data/focal-results.json">Recorded requests and emitted token probabilities, trial 1</a></p>
+<p><strong>Could the API be reporting the wrong probability?</strong> For a different candidate, “ health” (token 2730, including the leading space), we saved the raw model scores and did the arithmetic ourselves. In the solo run its raw score was 7.15625. Subtracting the vocabulary-wide normalization term, 17.684967, gave a log probability of −10.528717, or a probability of 0.00268%. The reconstructed log probability matched the API value exactly at the recorded precision. For that observation, we could follow the tiny probability all the way back to the model output. <a href="parks-data/focal-results.json">Raw scores and reconstruction, trial 0</a></p>
+<p><strong>Did forcing a replay create the anomaly?</strong> We let vLLM sample normally on the same prefix and inspected the odds it assigned to token 2730, regardless of which token it drew. Alone, the candidate got 0.00268%; beside an identical copy, it got 26.18%, nearly 9,800 times as high. We then compared ordinary sampling with forced replay at matching positions and execution widths. The score for “ health” agreed in <a href="parks-data/16-candidate-token-comparisons.txt">all 16 matched single-token comparisons</a>. In a separate check of all 248,320 vocabulary scores, <a href="parks-data/12-full-distribution-comparisons.txt">12 pairs could be matched</a>, and all 12 had zero measured KL divergence. Four rows in each arm had no counterpart. That gave us a reason to look inside the model. <a href="parks-data/focal-results.json">Paired comparisons and full distributions</a></p>
+<p>We traced the first visible difference to a component in Qwen’s first layer that carries state across tokens. We never established exactly why its output changed.</p>
+<p>The case study used about 6.4 H100-hours in total. The late layer-swapping tests alone took 36 GPU-minutes and nearly two hours of elapsed time. They advanced the mechanism question, without establishing exactly why the output changed.</p>
+<h2 id="what-the-90-responses-actually-represent">What the 90 responses actually represent</h2>
+<p>The starting text was “Explain why cities need parks. Discuss trees, health, and public space.” We repeated its token IDs and cut them to three lengths. Each engine ran the same 12 configurations. We used prompt/maximum-response lengths of 64/8, 256/30 and 512/64 tokens, batch sizes of one and four, and seeds 11 and 22. That produced 30 responses per engine, 90 in all. Early endings and different sampled continuations gave us 3,012 scored tokens. The responses are repeated measurements from one prompt family. They give us no estimate of differences across subject matter. <a href="parks-data/responses.jsonl">All 90 responses and paired token scores</a> · <a href="parks-data/case-index.json">36 generation/replay file pairs with checksums</a></p>
+<div class="table-wrap" role="region" aria-label="Parks experiment results" tabindex="0"><table>
+<thead>
+<tr>
+<th>Generator</th>
+<th style="text-align:right">Responses</th>
+<th style="text-align:right">Sampled tokens</th>
+<th style="text-align:right">Mean absolute log-probability gap, nats</th>
+<th style="text-align:right">Rescoring/generation ratio outside 0.8–1.2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Transformers with cache</td>
+<td style="text-align:right">30</td>
+<td style="text-align:right">972</td>
+<td style="text-align:right">0.0678</td>
+<td style="text-align:right">58 / 972</td>
+</tr>
+<tr>
+<td>SGLang</td>
+<td style="text-align:right">30</td>
+<td style="text-align:right">1,020</td>
+<td style="text-align:right">0.0749</td>
+<td style="text-align:right">66 / 1,020</td>
+</tr>
+<tr>
+<td>vLLM</td>
+<td style="text-align:right">30</td>
+<td style="text-align:right">1,020</td>
+<td style="text-align:right">0.0511</td>
+<td style="text-align:right">56 / 1,020</td>
+</tr>
+</tbody>
+</table></div>
+<p>We rescored the recorded token IDs using parallel Transformers scoring. For each token, the ratio is its rescored probability divided by the probability recorded during generation. Across the archive, 180 of 3,012 token ratios fell outside that interval, about 6%. This is a count of tokens beyond a threshold. <strong>It does not mean that token probabilities changed by 6%.</strong> Different engines sampled different continuations. The table alone cannot rank their reliability on a common set of outputs. <a href="parks-data/responses.jsonl">Paired observations</a></p>
+<h2 id="how-often-did-a-large-gap-affect-a-response">How often did a large gap affect a response?</h2>
+<div class="table-wrap" role="region" aria-label="Parks experiment results" tabindex="0"><table>
+<thead>
+<tr>
+<th>Generator</th>
+<th>Tokens</th>
+<th>Median absolute gap</th>
+<th>P95</th>
+<th>P99</th>
+<th>Max</th>
+<th>Ratio &lt;0.8</th>
+<th>Ratio &gt;1.2</th>
+<th>Responses affected</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>hf</td>
+<td>972</td>
+<td>0.0070</td>
+<td>0.2371</td>
+<td>0.9122</td>
+<td>5.3676</td>
+<td>33</td>
+<td>25</td>
+<td>20/30</td>
+</tr>
+<tr>
+<td>sglang</td>
+<td>1020</td>
+<td>0.0076</td>
+<td>0.2364</td>
+<td>0.9410</td>
+<td>11.1016</td>
+<td>41</td>
+<td>25</td>
+<td>21/30</td>
+</tr>
+<tr>
+<td>vllm</td>
+<td>1020</td>
+<td>0.0057</td>
+<td>0.2289</td>
+<td>0.5624</td>
+<td>2.8058</td>
+<td>36</td>
+<td>20</td>
+<td>25/30</td>
+</tr>
+<tr>
+<td>Pooled</td>
+<td>3012</td>
+<td>0.0068</td>
+<td>0.2351</td>
+<td>0.8714</td>
+<td>11.1016</td>
+<td>110</td>
+<td>70</td>
+<td>66/90</td>
+</tr>
+</tbody>
+</table></div>
+<p>A response counts as affected if even one token crossed the threshold. Although 180/3,012 tokens (5.98%) crossed the threshold, 66/90 responses (73.3%) contained at least one such token. Transformers assigned less than 0.8 times the generator probability on 110 tokens and more than 1.2 times on 70. P95 and P99 are percentiles of individual absolute log-probability gaps in nats, pooled over tokens. <a href="parks-data/responses.jsonl">Exact token scores</a></p>
+<p>The archive also lets us split the counts by prompt length. Each cell gives out-of-range tokens divided by sampled tokens. The response cap grew with the prompt, so this comparison combines two changes. <a href="parks-data/case-index.json">Configurations and seeds</a></p>
+<div class="table-wrap" role="region" aria-label="Parks experiment results" tabindex="0"><table>
+<thead>
+<tr>
+<th>Prompt tokens / response cap</th>
+<th>hf</th>
+<th>sglang</th>
+<th>vllm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>64 / 8</td>
+<td>0/80</td>
+<td>1/80</td>
+<td>7/80</td>
+</tr>
+<tr>
+<td>256 / 30</td>
+<td>23/300</td>
+<td>33/300</td>
+<td>35/300</td>
+</tr>
+<tr>
+<td>512 / 64</td>
+<td>35/592</td>
+<td>32/640</td>
+<td>14/640</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="how-we-followed-the-discrepancy">How we followed the discrepancy</h2>
+<div class="table-wrap" role="region" aria-label="Parks experiment results" tabindex="0"><table>
+<thead>
+<tr>
+<th>Controller turns</th>
+<th>Question and observation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>14–22</td>
+<td>We chose difficult archived cases, fixed their token IDs, and replayed them. In a fresh replay of SGLang case 009 the median absolute gap across 120 tokens was 0.00486 nats, the largest was 11.66, and 10 ratios fell outside the interval. On the selected Transformers token 513, cached decoding gave 86.2% alone and about 0.0006% in batch four. Parallel teacher forcing gave 78.0% in either batch. Three warm trials reproduced the cached discrepancy.</td>
+</tr>
+<tr>
+<td>24–33</td>
+<td>We traced layers, changed row order and companions, swapped intermediate outputs and cache components, and examined attention and matrix-multiplication dispatch. With four identical rows, the selected cached score still fell 11.71–11.93 nats relative to the singleton. Changing the companions while keeping the focal slot fixed moved it by at most 0.219 nats in that control. Identical text ruled out different words in the neighboring requests as a necessary explanation.</td>
+</tr>
+<tr>
+<td>34–48</td>
+<td>In SGLang we varied request width, where prefill ended and one-token decoding began, and how the recurrent state was produced. We followed the same consumed token IDs through the scheduler, layer inputs, gate inputs and incoming state. Two tested paths differed by 2.2209 nats at token 513 even after we checked the causal coordinates. Changing the prefill or substituting state sometimes moved the score, and the size depended on the continuation.</td>
+</tr>
+<tr>
+<td>49–72</td>
+<td>In a vLLM forced replay, copies of the same sequence gave token 63074 odds of about 0.033% and 94.5% within a submitted batch. We tested eager execution, attention backends, layouts, exact-ID sampling, raw sampler inputs, intermediate layers and state substitutions. For the captured probe the queried score could be reconstructed within about 0.0000012 nats. This placed the discrepancy upstream of score reporting. Submission order, executed width and state slots could vary together.</td>
+</tr>
+<tr>
+<td>73–84</td>
+<td>We captured SGLang distributions during prefill and decode, then sampled a stress set and replayed its 616 token coordinates. A large gap at token 2730 led us to a 263-token prefix. On this prefix the largest observed singleton-to-batch shift was 9.19 nats with FlashInfer GDN prefill and 2.57 with Triton. The backend affected the size of the discrepancy.</td>
+</tr>
+<tr>
+<td>85–94</td>
+<td>We compared layer outputs across widths and found the first <strong>measured</strong> difference at the first block’s gated delta network (GDN), which carries state across tokens. Its recorded inputs matched. The block-zero comparison registered a BF16 output difference of 0.001953125. We replaced outputs in the first two blocks with singleton values. Four matched width-two pairs moved by −2.157 nats, with a residual −1.096 nats relative to singleton. Downstream differences recurred. Some rows lacked matched execution geometry and were excluded from that contrast.</td>
+</tr>
+<tr>
+<td>95–99</td>
+<td>We returned to the practical question. Would the effect survive ordinary sampling? We compared ordinary draws with forced replay, captured full vocabulary vectors, and had frozen Transformers score the tokens vLLM actually emitted. This separated a change in candidate odds from a change in the particular token drawn.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Turn numbers identify controller records. Across this investigation the runtime ledger records <strong>79 H100 leases</strong> totaling about <strong>6.40 GPU-hours</strong>. Of these, 72 have exit code zero, four have exit code one, and three lack a recorded return code. A subsequent proposed run was rejected because its random seed depended on request index in one engine and original corpus row in the other. It contributed no measurement. The appendix lists the available artifacts for every lease, including incomplete ones. <a href="parks-data/job-index.json">Job and artifact inventory</a></p>
+<h2 id="what-changed-across-the-vocabulary">What changed across the vocabulary?</h2>
+<p>For the 263-token prefix we could compare all 248,320 next-token scores. In vLLM’s ordinary-sampling arm, going from an executed width of one to two moved token 2730 from 0.00268% to 26.18%. At width three it was about 0.057%. Increasing the batch size did not produce a monotonic effect. In turn 96, the ordinary and forced paths gave token 2730 the same score in all 16 matched pairs. Turn 98 compared the entire vocabulary. Matching by trial, executed width and row yielded 12 pairs, with zero measured KL divergence in both directions for every pair. Four ordinary rows and four forced rows had no match. <a href="parks-data/focal-results.json">Full-distribution comparison and provenance</a></p>
+<p>We also took the 16 tokens actually sampled by vLLM under those conditions and asked frozen Transformers to score them in their original caller batches. The mean absolute gap was <strong>1.727 nats</strong>, the median <strong>0.537</strong>, and the maximum <strong>8.525</strong>. The mean full-vocabulary KL divergence from vLLM to Transformers was <strong>1.923 nats</strong>, with a maximum of <strong>3.801</strong>. Of the sampled-token ratios, <strong>13/16</strong> were outside the 0.8–1.2 interval. Broken out by vLLM’s <em>executed</em> width, that was 5/5 at width one, 8/8 at width two and 0/3 at width three. These were repeated draws at a prefix selected for disagreement. The 13/16 figure and the archive-wide 180/3,012 figure answer different questions. <a href="parks-data/focal-results.json">Individual draws, aggregate statistics and width breakdown</a></p>
+<p>The full vectors show how much probability moved among <em>all</em> possible next tokens. A KL of zero means the distributions agree. The two directions can have different values because each gives more weight to tokens its starting distribution considers likely. The first two KL columns compare vLLM against itself at different widths. The third compares ordinary vLLM sampling with Transformers rescoring of the emitted rows. All three are in nats. <a href="parks-data/focal-results.json">Focal vectors’ validation summaries</a></p>
+<div class="table-wrap" role="region" aria-label="Parks experiment results" tabindex="0"><table>
+<thead>
+<tr>
+<th>Executed width</th>
+<th>Rows</th>
+<th>P(token 2730)</th>
+<th>KL solo → width</th>
+<th>KL width → solo</th>
+<th>Mean KL vLLM → Transformers</th>
+<th>Emitted ratios outside</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>5</td>
+<td>0.00268%</td>
+<td>0.000</td>
+<td>0.000</td>
+<td>3.624</td>
+<td>5/5</td>
+</tr>
+<tr>
+<td>2</td>
+<td>8</td>
+<td>26.18028%</td>
+<td>2.731</td>
+<td>2.968</td>
+<td>1.575</td>
+<td>8/8</td>
+</tr>
+<tr>
+<td>3</td>
+<td>3</td>
+<td>0.05703%</td>
+<td>3.995</td>
+<td>1.589</td>
+<td>0.014</td>
+<td>0/3</td>
+</tr>
+</tbody>
+</table></div>
+<p>The smallest rescoring/generation ratio on an emitted token was <strong>0.000198</strong>, and the largest was <strong>5.441</strong>. At the low extreme Transformers assigned roughly one five-thousandth of the probability vLLM assigned to the same draw. On these 16 observations the median ratio was <strong>1.710</strong>. <a href="parks-numerical-appendix.html">Individual probabilities for all 16 draws</a></p>
+<h2 id="what-we-can-explain-and-where-the-explanation-ends">What we can explain, and where the explanation ends</h2>
+<p>A caller can submit four requests, and the engine can process one first and three together. A row is one request in the group actually processed. Recording the scheduler’s groupings explained why comparisons based only on the caller’s batch size could mislead us. Saving logits explained how the API arrived at its reported probabilities. Probing the GDN showed where a difference first became visible. Swapping intermediate outputs showed that some of the downstream change could be moved experimentally.</p>
+<p>We still lack an isolated test that distinguishes arithmetic inside the first GDN operation from differences in its initial state or scheduling. The bounded follow-up is to save exact inputs, weights and starting state, run the operation alone and on two independent identical rows, and compare both with a higher-precision reference. The six late block-intervention jobs consumed 36 minutes of H100 lease time across 1 hour 54 minutes of elapsed time. They address the mechanism behind this selected example; they do not measure how often the discrepancy occurs across other prompts. <a href="parks-data/job-index.json">Lease inventory</a></p>
+<p>On this selected prefix, the same frozen model assigned substantially different probabilities under different execution conditions. The captured outputs make those differences measurable, but do not yet isolate a single root cause. Because the responses came from one repeated prompt family and the follow-up prefix was selected for disagreement, these results do not establish how common the effect is across ordinary prompts.</p>
+<h2 id="data-behind-the-article">Data behind the article</h2>
+<p>The numerical appendix lists every configuration, every archived response, each ordinary/forced pair, all 16 Transformers replays and every recorded H100 lease. The accompanying JSONL preserves the individual token scores. <a href="parks-numerical-appendix.html">Full numerical appendix</a> · <a href="parks-data/responses.jsonl">All token measurements</a></p>
+</article><aside class="author-sidebar" aria-label="About Alok Kothari">
+<section class="author-card" aria-labelledby="author-name">
+<img class="author-photo" src="/assets/alok-kothari.png" alt="Alok Kothari" width="208" height="260" decoding="async">
+<h2 id="author-name" class="author-name">Alok Kothari</h2>
+<nav class="author-social" aria-label="Alok Kothari profiles">
+<a href="https://www.linkedin.com/in/alokkothari/" aria-label="Alok Kothari on LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M20.45 2H3.55C2.69 2 2 2.68 2 3.52v16.96c0 .84.69 1.52 1.55 1.52h16.9c.86 0 1.55-.68 1.55-1.52V3.52c0-.84-.69-1.52-1.55-1.52ZM7.93 18.75H4.98V9.2h2.95v9.55ZM6.45 7.9a1.71 1.71 0 1 1 0-3.42 1.71 1.71 0 0 1 0 3.42Zm12.3 10.85H15.8V14.1c0-1.11-.02-2.54-1.55-2.54-1.55 0-1.79 1.21-1.79 2.46v4.73H9.51V9.2h2.83v1.3h.04c.39-.74 1.36-1.52 2.79-1.52 2.98 0 3.58 1.96 3.58 4.51v5.26Z"/></svg></a>
+<a href="https://x.com/ametaheuristic" aria-label="Alok Kothari on Twitter (X)" title="Twitter / X"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.64 7.584H.47l8.6-9.835L0 1.154h7.594l5.243 6.932 6.064-6.933Zm-1.29 19.49h2.039L6.487 3.24H4.3l13.31 17.403Z"/></svg></a>
+</nav>
+</section><nav class="author-toc" aria-label="On this page"><strong>In this case study</strong><ul><li><a href="#what-the-90-responses-actually-represent">What the 90 responses actually represent</a></li><li><a href="#how-often-did-a-large-gap-affect-a-response">How often did a large gap affect a response?</a></li><li><a href="#how-we-followed-the-discrepancy">How we followed the discrepancy</a></li><li><a href="#what-changed-across-the-vocabulary">What changed across the vocabulary?</a></li><li><a href="#what-we-can-explain-and-where-the-explanation-ends">What we can explain, and where the explanation ends</a></li><li><a href="#data-behind-the-article">Data behind the article</a></li></ul></nav></aside></div><section class="comments" aria-labelledby="comments-title">
+<h2 id="comments-title">Comments</h2>
+<p>Join the conversation with your GitHub account.</p>
+<button class="comments-load" type="button" data-load-comments>Load comments</button>
+<p class="comments-status" role="status"></p>
+<div class="comments-thread"></div>
+<noscript><p>Enable JavaScript to load comments, or <a href="https://github.com/ak-ws/ak-ws.github.io/issues">view the discussions on GitHub</a>.</p></noscript>
+</section></main>
+<footer class="shell foot">Alok Kothari · Experiments and research notes.<br>Published December 11, 2026.</footer>
+<script src="/assets/comments.js" defer></script></body></html>

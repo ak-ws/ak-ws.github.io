@@ -1,0 +1,708 @@
+[
+  {
+    "turn": "turn-00014-review",
+    "returncode": 1,
+    "lease_seconds": 43.564,
+    "files": [
+      "experiments/qwen-ppo-completion-v2/1796752284/jobs/turn-00014-review/approved-job.json"
+    ]
+  },
+  {
+    "turn": "turn-00015-review",
+    "returncode": 0,
+    "lease_seconds": 212.495,
+    "files": [
+      "experiments/qwen-ppo-completion-v2/1796752284/jobs/turn-00015-review/hf-replay-pilot.json",
+      "experiments/qwen-ppo-completion-v2/1796752284/jobs/turn-00015-review/approved-job.json"
+    ]
+  },
+  {
+    "turn": "turn-00016-review",
+    "returncode": 0,
+    "lease_seconds": 206.082,
+    "files": [
+      "experiments/qwen-ppo-completion-v2/1796752284/jobs/turn-00016-review/sglang-outlier-probe.json",
+      "experiments/qwen-ppo-completion-v2/1796752284/jobs/turn-00016-review/approved-job.json"
+    ]
+  },
+  {
+    "turn": "turn-00017-review",
+    "returncode": 0,
+    "lease_seconds": 189.275,
+    "files": [
+      "experiments/qwen-ppo-completion-v2/1796752284/jobs/turn-00017-review/sglang-outlier-probe.json",
+      "experiments/qwen-ppo-completion-v2/1796752284/jobs/turn-00017-review/approved-job.json"
+    ]
+  },
+  {
+    "turn": "turn-00018-review",
+    "returncode": 0,
+    "lease_seconds": 215.491,
+    "files": [
+      "experiments/qwen-ppo-completion-v2/1796752284/jobs/turn-00018-review/sglang-outlier-probe.json",
+      "experiments/qwen-ppo-completion-v2/1796752284/jobs/turn-00018-review/approved-job.json"
+    ]
+  },
+  {
+    "turn": "turn-00020-review",
+    "returncode": 1,
+    "lease_seconds": 237.979,
+    "files": [
+      "experiments/qwen-ppo-completion-v2/1796752284/jobs/turn-00020-review/vllm-common-replay.json",
+      "experiments/qwen-ppo-completion-v2/1796752284/jobs/turn-00020-review/approved-job.json"
+    ]
+  },
+  {
+    "turn": "turn-00021-review",
+    "returncode": 0,
+    "lease_seconds": 347.882,
+    "files": [
+      "experiments/qwen-ppo-completion-v2/1796752284/jobs/turn-00021-review/vllm-common-replay.json",
+      "experiments/qwen-ppo-completion-v2/1796752284/jobs/turn-00021-review/approved-job.json"
+    ]
+  },
+  {
+    "turn": "turn-00022-review",
+    "returncode": 0,
+    "lease_seconds": 361.589,
+    "files": [
+      "experiments/qwen-ppo-completion-v2/1796752284/jobs/turn-00022-review/hf-shape-replay.json",
+      "experiments/qwen-ppo-completion-v2/1796752284/jobs/turn-00022-review/approved-job.json"
+    ]
+  },
+  {
+    "turn": "turn-00024-review",
+    "returncode": 0,
+    "lease_seconds": 213.125,
+    "files": [
+      "experiments/qwen-ppo-completion-v2/1796752284/jobs/turn-00024-review/hf-layer-replay.json",
+      "experiments/qwen-ppo-completion-v2/1796752284/jobs/turn-00024-review/approved-job.json"
+    ]
+  },
+  {
+    "turn": "turn-00025-review",
+    "returncode": 0,
+    "lease_seconds": 199.204,
+    "files": [
+      "experiments/qwen-ppo-completion-v2/1796752284/jobs/turn-00025-review/hf-mixer-swap.json",
+      "experiments/qwen-ppo-completion-v2/1796752284/jobs/turn-00025-review/approved-job.json"
+    ]
+  },
+  {
+    "turn": "turn-00026-review",
+    "returncode": 0,
+    "lease_seconds": 192.726,
+    "files": [
+      "experiments/qwen-ppo-completion-v2/1796752284/jobs/turn-00026-review/hf-row-layout.json",
+      "experiments/qwen-ppo-completion-v2/1796752284/jobs/turn-00026-review/approved-job.json"
+    ]
+  },
+  {
+    "turn": "turn-00028-review",
+    "returncode": 0,
+    "lease_seconds": 187.981,
+    "files": [
+      "experiments/qwen-ppo-completion-v2/1796752284/jobs/turn-00028-review/hf-crossed-cache.json",
+      "experiments/qwen-ppo-completion-v2/1796752284/jobs/turn-00028-review/approved-job.json"
+    ]
+  },
+  {
+    "turn": "turn-00029-review",
+    "returncode": 0,
+    "lease_seconds": 196.769,
+    "files": [
+      "experiments/qwen-ppo-completion-v2/1796752284/jobs/turn-00029-review/hf-cache-families.json",
+      "experiments/qwen-ppo-completion-v2/1796752284/jobs/turn-00029-review/approved-job.json"
+    ]
+  },
+  {
+    "turn": "turn-00031-review",
+    "returncode": 0,
+    "lease_seconds": 197.638,
+    "files": [
+      "experiments/qwen-ppo-completion-v2/1796752284/jobs/turn-00031-review/hf-stock-sampler.json",
+      "experiments/qwen-ppo-completion-v2/1796752284/jobs/turn-00031-review/approved-job.json"
+    ]
+  },
+  {
+    "turn": "turn-00032-review",
+    "returncode": 0,
+    "lease_seconds": 340.358,
+    "files": [
+      "experiments/qwen-ppo-completion-v2/1796752284/jobs/turn-00032-review/hf-attention-dispatch.json",
+      "experiments/qwen-ppo-completion-v2/1796752284/jobs/turn-00032-review/approved-job.json"
+    ]
+  },
+  {
+    "turn": "turn-00033-review",
+    "returncode": 0,
+    "lease_seconds": 345.258,
+    "files": [
+      "experiments/qwen-ppo-completion-v2/1796752284/jobs/turn-00033-review/hf-prefill-gemm.json",
+      "experiments/qwen-ppo-completion-v2/1796752284/jobs/turn-00033-review/approved-job.json"
+    ]
+  },
+  {
+    "turn": "turn-00034-review",
+    "returncode": 0,
+    "lease_seconds": 219.929,
+    "files": [
+      "experiments/qwen-ppo-completion-v2/1796752284/jobs/turn-00034-review/sglang-request-width.json",
+      "experiments/qwen-ppo-completion-v2/1796752284/jobs/turn-00034-review/approved-job.json"
+    ]
+  },
+  {
+    "turn": "turn-00035-review",
+    "returncode": null,
+    "lease_seconds": 217.97,
+    "files": [
+      "experiments/qwen-ppo-completion-v2/1796752284/jobs/turn-00035-review/sglang-prefix-partition.json",
+      "experiments/qwen-ppo-completion-v2/1796752284/jobs/turn-00035-review/approved-job.json"
+    ]
+  },
+  {
+    "turn": "turn-00036-review",
+    "returncode": 0,
+    "lease_seconds": 256.72,
+    "files": [
+      "experiments/qwen-ppo-completion-v2/1796752284/jobs/turn-00036-review/sglang-chunked-prefill.json",
+      "experiments/qwen-ppo-completion-v2/1796752284/jobs/turn-00036-review/approved-job.json"
+    ]
+  },
+  {
+    "turn": "turn-00037-review",
+    "returncode": 0,
+    "lease_seconds": 200.977,
+    "files": [
+      "experiments/qwen-ppo-completion-v2/1796752284/jobs/turn-00037-review/sglang-eager-coordinates.json",
+      "experiments/qwen-ppo-completion-v2/1796752284/jobs/turn-00037-review/approved-job.json"
+    ]
+  },
+  {
+    "turn": "turn-00038-review",
+    "returncode": 0,
+    "lease_seconds": 208.567,
+    "files": [
+      "experiments/qwen-ppo-completion-v2/1796752284/jobs/turn-00038-review/sglang-eager-layer-rows.json",
+      "experiments/qwen-ppo-completion-v2/1796752284/jobs/turn-00038-review/approved-job.json"
+    ]
+  },
+  {
+    "turn": "turn-00039-review",
+    "returncode": 0,
+    "lease_seconds": 210.668,
+    "files": [
+      "experiments/qwen-ppo-completion-v2/1796752284/jobs/turn-00039-review/sglang-gdn-internals.json",
+      "experiments/qwen-ppo-completion-v2/1796752284/jobs/turn-00039-review/approved-job.json"
+    ]
+  },
+  {
+    "turn": "turn-00040-review",
+    "returncode": 0,
+    "lease_seconds": 209.576,
+    "files": [
+      "experiments/qwen-ppo-completion-v2/1796752284/jobs/turn-00040-review/sglang-gdn-unfused-decode.json",
+      "experiments/qwen-ppo-completion-v2/1796752284/jobs/turn-00040-review/approved-job.json"
+    ]
+  },
+  {
+    "turn": "turn-00041-review",
+    "returncode": 0,
+    "lease_seconds": 225.383,
+    "files": [
+      "experiments/qwen-ppo-completion-v2/1796752284/jobs/turn-00041-review/sglang-gdn-recurrence-input.json",
+      "experiments/qwen-ppo-completion-v2/1796752284/jobs/turn-00041-review/approved-job.json"
+    ]
+  },
+  {
+    "turn": "turn-00042-review",
+    "returncode": 0,
+    "lease_seconds": 216.311,
+    "files": [
+      "experiments/qwen-ppo-completion-v2/1796752284/jobs/turn-00042-review/sglang-gdn-incoming-state.json",
+      "experiments/qwen-ppo-completion-v2/1796752284/jobs/turn-00042-review/approved-job.json"
+    ]
+  },
+  {
+    "turn": "turn-00043-review",
+    "returncode": 0,
+    "lease_seconds": 197.798,
+    "files": [
+      "experiments/qwen-ppo-completion-v2/1796752284/jobs/turn-00043-review/sglang-gdn-gate-input.json",
+      "experiments/qwen-ppo-completion-v2/1796752284/jobs/turn-00043-review/approved-job.json"
+    ]
+  },
+  {
+    "turn": "turn-00044-review",
+    "returncode": 0,
+    "lease_seconds": 211.095,
+    "files": [
+      "experiments/qwen-ppo-completion-v2/1796752284/jobs/turn-00044-review/sglang-gdn-triton-prefill.json",
+      "experiments/qwen-ppo-completion-v2/1796752284/jobs/turn-00044-review/approved-job.json"
+    ]
+  },
+  {
+    "turn": "turn-00045-review",
+    "returncode": 0,
+    "lease_seconds": 206.132,
+    "files": [
+      "experiments/qwen-ppo-completion-v2/1796752284/jobs/turn-00045-review/sglang-gdn-triton-fixed-prefix.json",
+      "experiments/qwen-ppo-completion-v2/1796752284/jobs/turn-00045-review/approved-job.json"
+    ]
+  },
+  {
+    "turn": "turn-00046-review",
+    "returncode": 0,
+    "lease_seconds": 240.53,
+    "files": [
+      "experiments/qwen-ppo-completion-v2/1796752284/jobs/turn-00046-review/sglang-gdn-triton-layer0-core-swap.json",
+      "experiments/qwen-ppo-completion-v2/1796752284/jobs/turn-00046-review/approved-job.json"
+    ]
+  },
+  {
+    "turn": "turn-00047-review",
+    "returncode": 0,
+    "lease_seconds": 215.235,
+    "files": [
+      "experiments/qwen-ppo-completion-v2/1796752284/jobs/turn-00047-review/sglang-gdn-triton-fixed-state.json",
+      "experiments/qwen-ppo-completion-v2/1796752284/jobs/turn-00047-review/approved-job.json"
+    ]
+  },
+  {
+    "turn": "turn-00048-review",
+    "returncode": 0,
+    "lease_seconds": 236.147,
+    "files": [
+      "experiments/qwen-ppo-completion-v2/1796752284/jobs/turn-00048-review/sglang-gdn-triton-fixed-state-swap.json",
+      "experiments/qwen-ppo-completion-v2/1796752284/jobs/turn-00048-review/approved-job.json"
+    ]
+  },
+  {
+    "turn": "turn-00049-review",
+    "returncode": 0,
+    "lease_seconds": 378.419,
+    "files": [
+      "experiments/qwen-ppo-completion-v2/1796752284/jobs/turn-00049-review/vllm-shape-replay.json",
+      "experiments/qwen-ppo-completion-v2/1796752284/jobs/turn-00049-review/approved-job.json"
+    ]
+  },
+  {
+    "turn": "turn-00050-review",
+    "returncode": 0,
+    "lease_seconds": 345.458,
+    "files": [
+      "experiments/qwen-ppo-completion-v2/1796752284/jobs/turn-00050-review/vllm-shape-replay-eager.json",
+      "experiments/qwen-ppo-completion-v2/1796752284/jobs/turn-00050-review/approved-job.json"
+    ]
+  },
+  {
+    "turn": "turn-00051-review",
+    "returncode": 1,
+    "lease_seconds": 65.872,
+    "files": [
+      "experiments/qwen-ppo-completion-v2/1796752284/jobs/turn-00051-review/approved-job.json"
+    ]
+  },
+  {
+    "turn": "turn-00052-review",
+    "returncode": 0,
+    "lease_seconds": 372.229,
+    "files": [
+      "experiments/qwen-ppo-completion-v2/1796752284/jobs/turn-00052-review/vllm-shape-replay-eager-triton.json",
+      "experiments/qwen-ppo-completion-v2/1796752284/jobs/turn-00052-review/approved-job.json"
+    ]
+  },
+  {
+    "turn": "turn-00053-review",
+    "returncode": 0,
+    "lease_seconds": 370.856,
+    "files": [
+      "experiments/qwen-ppo-completion-v2/1796752284/jobs/turn-00053-review/vllm-prefix-replay.json",
+      "experiments/qwen-ppo-completion-v2/1796752284/jobs/turn-00053-review/approved-job.json"
+    ]
+  },
+  {
+    "turn": "turn-00054-review",
+    "returncode": 0,
+    "lease_seconds": 369.765,
+    "files": [
+      "experiments/qwen-ppo-completion-v2/1796752284/jobs/turn-00054-review/vllm-top-scores.json",
+      "experiments/qwen-ppo-completion-v2/1796752284/jobs/turn-00054-review/approved-job.json"
+    ]
+  },
+  {
+    "turn": "turn-00055-review",
+    "returncode": 0,
+    "lease_seconds": 350.872,
+    "files": [
+      "experiments/qwen-ppo-completion-v2/1796752284/jobs/turn-00055-review/vllm-batch-layout.json",
+      "experiments/qwen-ppo-completion-v2/1796752284/jobs/turn-00055-review/approved-job.json"
+    ]
+  },
+  {
+    "turn": "turn-00056-review",
+    "returncode": 0,
+    "lease_seconds": 357.038,
+    "files": [
+      "experiments/qwen-ppo-completion-v2/1796752284/jobs/turn-00056-review/vllm-exact-id-sampling.json",
+      "experiments/qwen-ppo-completion-v2/1796752284/jobs/turn-00056-review/approved-job.json"
+    ]
+  },
+  {
+    "turn": "turn-00057-review",
+    "returncode": 1,
+    "lease_seconds": 376.357,
+    "files": [
+      "experiments/qwen-ppo-completion-v2/1796752284/jobs/turn-00057-review/approved-job.json"
+    ]
+  },
+  {
+    "turn": "turn-00058-review",
+    "returncode": 0,
+    "lease_seconds": 363.121,
+    "files": [
+      "experiments/qwen-ppo-completion-v2/1796752284/jobs/turn-00058-review/vllm-sampler-input.json",
+      "experiments/qwen-ppo-completion-v2/1796752284/jobs/turn-00058-review/approved-job.json"
+    ]
+  },
+  {
+    "turn": "turn-00059-review",
+    "returncode": 0,
+    "lease_seconds": 416.199,
+    "files": [
+      "experiments/qwen-ppo-completion-v2/1796752284/jobs/turn-00059-review/vllm-layer-boundaries.json",
+      "experiments/qwen-ppo-completion-v2/1796752284/jobs/turn-00059-review/approved-job.json"
+    ]
+  },
+  {
+    "turn": "turn-00060-review",
+    "returncode": null,
+    "lease_seconds": 352.78,
+    "files": [
+      "experiments/qwen-ppo-completion-v2/1796752284/jobs/turn-00060-review/approved-job.json"
+    ]
+  },
+  {
+    "turn": "turn-00061-review",
+    "returncode": 0,
+    "lease_seconds": 359.578,
+    "files": [
+      "experiments/qwen-ppo-completion-v2/1796752284/jobs/turn-00061-review/vllm-block-one.json",
+      "experiments/qwen-ppo-completion-v2/1796752284/jobs/turn-00061-review/approved-job.json"
+    ]
+  },
+  {
+    "turn": "turn-00062-review",
+    "returncode": null,
+    "lease_seconds": 387.239,
+    "files": [
+      "experiments/qwen-ppo-completion-v2/1796752284/jobs/turn-00062-review/approved-job.json"
+    ]
+  },
+  {
+    "turn": "turn-00063-review",
+    "returncode": 0,
+    "lease_seconds": 360.081,
+    "files": [
+      "experiments/qwen-ppo-completion-v2/1796752284/jobs/turn-00063-review/vllm-block-zero.json",
+      "experiments/qwen-ppo-completion-v2/1796752284/jobs/turn-00063-review/approved-job.json"
+    ]
+  },
+  {
+    "turn": "turn-00064-review",
+    "returncode": 0,
+    "lease_seconds": 372.907,
+    "files": [
+      "experiments/qwen-ppo-completion-v2/1796752284/jobs/turn-00064-review/vllm-gdn-positions.json",
+      "experiments/qwen-ppo-completion-v2/1796752284/jobs/turn-00064-review/approved-job.json"
+    ]
+  },
+  {
+    "turn": "turn-00065-review",
+    "returncode": 0,
+    "lease_seconds": 366.358,
+    "files": [
+      "experiments/qwen-ppo-completion-v2/1796752284/jobs/turn-00065-review/vllm-gdn-vectors.json",
+      "experiments/qwen-ppo-completion-v2/1796752284/jobs/turn-00065-review/approved-job.json"
+    ]
+  },
+  {
+    "turn": "turn-00066-review",
+    "returncode": 0,
+    "lease_seconds": 382.668,
+    "files": [
+      "experiments/qwen-ppo-completion-v2/1796752284/jobs/turn-00066-review/vllm-gdn-swap.json",
+      "experiments/qwen-ppo-completion-v2/1796752284/jobs/turn-00066-review/approved-job.json"
+    ]
+  },
+  {
+    "turn": "turn-00067-review",
+    "returncode": 0,
+    "lease_seconds": 407.551,
+    "files": [
+      "experiments/qwen-ppo-completion-v2/1796752284/jobs/turn-00067-review/vllm-gdn-swap-block-one.json",
+      "experiments/qwen-ppo-completion-v2/1796752284/jobs/turn-00067-review/approved-job.json"
+    ]
+  },
+  {
+    "turn": "turn-00068-review",
+    "returncode": 0,
+    "lease_seconds": 381.29,
+    "files": [
+      "experiments/qwen-ppo-completion-v2/1796752284/jobs/turn-00068-review/vllm-gdn-swap-block-one-positions.json",
+      "experiments/qwen-ppo-completion-v2/1796752284/jobs/turn-00068-review/approved-job.json"
+    ]
+  },
+  {
+    "turn": "turn-00069-review",
+    "returncode": 0,
+    "lease_seconds": 284.368,
+    "files": [
+      "experiments/qwen-ppo-completion-v2/1796752284/jobs/turn-00069-review/vllm-gdn-replace-block-one.json",
+      "experiments/qwen-ppo-completion-v2/1796752284/jobs/turn-00069-review/approved-job.json"
+    ]
+  },
+  {
+    "turn": "turn-00070-review",
+    "returncode": 0,
+    "lease_seconds": 285.924,
+    "files": [
+      "experiments/qwen-ppo-completion-v2/1796752284/jobs/turn-00070-review/vllm-gdn-downstream.json",
+      "experiments/qwen-ppo-completion-v2/1796752284/jobs/turn-00070-review/approved-job.json"
+    ]
+  },
+  {
+    "turn": "turn-00071-review",
+    "returncode": 0,
+    "lease_seconds": 364.555,
+    "files": [
+      "experiments/qwen-ppo-completion-v2/1796752284/jobs/turn-00071-review/vllm-gdn-downstream-sublayers.json",
+      "experiments/qwen-ppo-completion-v2/1796752284/jobs/turn-00071-review/approved-job.json"
+    ]
+  },
+  {
+    "turn": "turn-00072-review",
+    "returncode": 0,
+    "lease_seconds": 250.176,
+    "files": [
+      "experiments/qwen-ppo-completion-v2/1796752284/jobs/turn-00072-review/vllm-temperature.json",
+      "experiments/qwen-ppo-completion-v2/1796752284/jobs/turn-00072-review/approved-job.json"
+    ]
+  },
+  {
+    "turn": "turn-00073-review",
+    "returncode": 0,
+    "lease_seconds": 208.498,
+    "files": [
+      "experiments/qwen-ppo-completion-v2/1796752284/jobs/turn-00073-review/sglang-focal-distribution.json",
+      "experiments/qwen-ppo-completion-v2/1796752284/jobs/turn-00073-review/approved-job.json"
+    ]
+  },
+  {
+    "turn": "turn-00074-review",
+    "returncode": 0,
+    "lease_seconds": 207.58,
+    "files": [
+      "experiments/qwen-ppo-completion-v2/1796752284/jobs/turn-00074-review/sglang-focal-decode-distribution.json",
+      "experiments/qwen-ppo-completion-v2/1796752284/jobs/turn-00074-review/approved-job.json"
+    ]
+  },
+  {
+    "turn": "turn-00075-review",
+    "returncode": 0,
+    "lease_seconds": 202.303,
+    "files": [
+      "experiments/qwen-ppo-completion-v2/1796752284/jobs/turn-00075-review/sglang-sampled-stress.json",
+      "experiments/qwen-ppo-completion-v2/1796752284/jobs/turn-00075-review/approved-job.json"
+    ]
+  },
+  {
+    "turn": "turn-00076-review",
+    "returncode": 0,
+    "lease_seconds": 253.013,
+    "files": [
+      "experiments/qwen-ppo-completion-v2/1796752284/jobs/turn-00076-review/hf-sglang-stress-replay.json",
+      "experiments/qwen-ppo-completion-v2/1796752284/jobs/turn-00076-review/approved-job.json"
+    ]
+  },
+  {
+    "turn": "turn-00077-review",
+    "returncode": 0,
+    "lease_seconds": 408.702,
+    "files": [
+      "experiments/qwen-ppo-completion-v2/1796752284/jobs/turn-00077-review/vllm-sglang-stress-replay.json",
+      "experiments/qwen-ppo-completion-v2/1796752284/jobs/turn-00077-review/approved-job.json"
+    ]
+  },
+  {
+    "turn": "turn-00078-review",
+    "returncode": 0,
+    "lease_seconds": 400.861,
+    "files": [
+      "experiments/qwen-ppo-completion-v2/1796752284/jobs/turn-00078-review/vllm-sglang-stress-layout.json",
+      "experiments/qwen-ppo-completion-v2/1796752284/jobs/turn-00078-review/approved-job.json"
+    ]
+  },
+  {
+    "turn": "turn-00081-review",
+    "returncode": 0,
+    "lease_seconds": 322.948,
+    "files": [
+      "experiments/qwen-ppo-completion-v2/1796752284/jobs/turn-00081-review/vllm-sglang-stress-sampler.json",
+      "experiments/qwen-ppo-completion-v2/1796752284/jobs/turn-00081-review/approved-job.json"
+    ]
+  },
+  {
+    "turn": "turn-00082-review",
+    "returncode": 0,
+    "lease_seconds": 359.043,
+    "files": [
+      "experiments/qwen-ppo-completion-v2/1796752284/jobs/turn-00082-review/vllm-stress-duplicate-prefix.json",
+      "experiments/qwen-ppo-completion-v2/1796752284/jobs/turn-00082-review/approved-job.json"
+    ]
+  },
+  {
+    "turn": "turn-00083-review",
+    "returncode": 0,
+    "lease_seconds": 331.267,
+    "files": [
+      "experiments/qwen-ppo-completion-v2/1796752284/jobs/turn-00083-review/vllm-stress-prefill-width.json",
+      "experiments/qwen-ppo-completion-v2/1796752284/jobs/turn-00083-review/approved-job.json"
+    ]
+  },
+  {
+    "turn": "turn-00084-review",
+    "returncode": 0,
+    "lease_seconds": 255.168,
+    "files": [
+      "experiments/qwen-ppo-completion-v2/1796752284/jobs/turn-00084-review/vllm-stress-prefill-flashinfer.json",
+      "experiments/qwen-ppo-completion-v2/1796752284/jobs/turn-00084-review/approved-job.json"
+    ]
+  },
+  {
+    "turn": "turn-00085-review",
+    "returncode": 0,
+    "lease_seconds": 335.105,
+    "files": [
+      "experiments/qwen-ppo-completion-v2/1796752284/jobs/turn-00085-review/vllm-stress-prefill-layers.json",
+      "experiments/qwen-ppo-completion-v2/1796752284/jobs/turn-00085-review/approved-job.json"
+    ]
+  },
+  {
+    "turn": "turn-00086-review",
+    "returncode": 0,
+    "lease_seconds": 364.476,
+    "files": [
+      "experiments/qwen-ppo-completion-v2/1796752284/jobs/turn-00086-review/vllm-stress-prefill-block-zero.json",
+      "experiments/qwen-ppo-completion-v2/1796752284/jobs/turn-00086-review/approved-job.json"
+    ]
+  },
+  {
+    "turn": "turn-00087-review",
+    "returncode": 0,
+    "lease_seconds": 354.851,
+    "files": [
+      "experiments/qwen-ppo-completion-v2/1796752284/jobs/turn-00087-review/vllm-stress-prefill-gdn-positions.json",
+      "experiments/qwen-ppo-completion-v2/1796752284/jobs/turn-00087-review/approved-job.json"
+    ]
+  },
+  {
+    "turn": "turn-00088-review",
+    "returncode": 0,
+    "lease_seconds": 360.945,
+    "files": [
+      "experiments/qwen-ppo-completion-v2/1796752284/jobs/turn-00088-review/vllm-stress-prefill-gdn-replacement.json",
+      "experiments/qwen-ppo-completion-v2/1796752284/jobs/turn-00088-review/approved-job.json"
+    ]
+  },
+  {
+    "turn": "turn-00089-review",
+    "returncode": 0,
+    "lease_seconds": 331.046,
+    "files": [
+      "experiments/qwen-ppo-completion-v2/1796752284/jobs/turn-00089-review/vllm-stress-prefill-next-block.json",
+      "experiments/qwen-ppo-completion-v2/1796752284/jobs/turn-00089-review/approved-job.json"
+    ]
+  },
+  {
+    "turn": "turn-00091-review",
+    "returncode": 0,
+    "lease_seconds": 393.71,
+    "files": [
+      "experiments/qwen-ppo-completion-v2/1796752284/jobs/turn-00091-review/vllm-stress-prefill-two-blocks.json",
+      "experiments/qwen-ppo-completion-v2/1796752284/jobs/turn-00091-review/approved-job.json"
+    ]
+  },
+  {
+    "turn": "turn-00092-review",
+    "returncode": 0,
+    "lease_seconds": 359.792,
+    "files": [
+      "experiments/qwen-ppo-completion-v2/1796752284/jobs/turn-00092-review/vllm-stress-prefill-downstream.json",
+      "experiments/qwen-ppo-completion-v2/1796752284/jobs/turn-00092-review/approved-job.json"
+    ]
+  },
+  {
+    "turn": "turn-00093-review",
+    "returncode": 0,
+    "lease_seconds": 350.297,
+    "files": [
+      "experiments/qwen-ppo-completion-v2/1796752284/jobs/turn-00093-review/vllm-stress-prefill-block-two.json",
+      "experiments/qwen-ppo-completion-v2/1796752284/jobs/turn-00093-review/approved-job.json"
+    ]
+  },
+  {
+    "turn": "turn-00094-review",
+    "returncode": 0,
+    "lease_seconds": 365.57,
+    "files": [
+      "experiments/qwen-ppo-completion-v2/1796752284/jobs/turn-00094-review/vllm-stress-prefill-block-two-triton.json",
+      "experiments/qwen-ppo-completion-v2/1796752284/jobs/turn-00094-review/approved-job.json"
+    ]
+  },
+  {
+    "turn": "turn-00095-review",
+    "returncode": 0,
+    "lease_seconds": 341.127,
+    "files": [
+      "experiments/qwen-ppo-completion-v2/1796752284/jobs/turn-00095-review/vllm-stress-prefill-sample.json",
+      "experiments/qwen-ppo-completion-v2/1796752284/jobs/turn-00095-review/approved-job.json"
+    ]
+  },
+  {
+    "turn": "turn-00096-review",
+    "returncode": 0,
+    "lease_seconds": 360.553,
+    "files": [
+      "experiments/qwen-ppo-completion-v2/1796752284/jobs/turn-00096-review/vllm-stress-prefill-paths.json",
+      "experiments/qwen-ppo-completion-v2/1796752284/jobs/turn-00096-review/approved-job.json"
+    ]
+  },
+  {
+    "turn": "turn-00097-review",
+    "returncode": 0,
+    "lease_seconds": 336.513,
+    "files": [
+      "experiments/qwen-ppo-completion-v2/1796752284/jobs/turn-00097-review/vllm-stress-prefill-paths-triton.json",
+      "experiments/qwen-ppo-completion-v2/1796752284/jobs/turn-00097-review/approved-job.json"
+    ]
+  },
+  {
+    "turn": "turn-00098-review",
+    "returncode": 0,
+    "lease_seconds": 343.487,
+    "files": [
+      "experiments/qwen-ppo-completion-v2/1796752284/jobs/turn-00098-review/vllm-stress-prefill-full.json",
+      "experiments/qwen-ppo-completion-v2/1796752284/jobs/turn-00098-review/approved-job.json"
+    ]
+  },
+  {
+    "turn": "turn-00099-review",
+    "returncode": 0,
+    "lease_seconds": 199.704,
+    "files": [
+      "experiments/qwen-ppo-completion-v2/1796752284/jobs/turn-00099-review/hf-vllm-prefill.json",
+      "experiments/qwen-ppo-completion-v2/1796752284/jobs/turn-00099-review/approved-job.json"
+    ]
+  }
+]

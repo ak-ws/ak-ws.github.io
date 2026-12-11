@@ -1,0 +1,1460 @@
+[
+  {
+    "source": "experiments/qwen-ppo-consistency/1796723097/hf/case-000.json",
+    "replay": "experiments/qwen-ppo-consistency/1796723097/replay/hf/case-000.json",
+    "sha256": [
+      "daca30dab793e9572e82a211feef1da59d29955ddf92fe99aae1690b73ee9b28",
+      "df33fb00b5ba4f359285393708a112217c787db06ace4ea150efbda6f81adddb"
+    ],
+    "config": {
+      "batch": 1,
+      "prompt_tokens": 64,
+      "response_tokens": 8,
+      "seed": 11
+    },
+    "summary": {
+      "tokens": 8,
+      "sequences": 1,
+      "mean_absolute_logprob_difference": 0.02751137176528573,
+      "median_absolute_logprob_difference": 0.02348451316356659,
+      "p95_absolute_logprob_difference": 0.06532497406005858,
+      "p99_absolute_logprob_difference": 0.0738907241821289,
+      "max_absolute_logprob_difference": 0.07603216171264648,
+      "ratio_percentiles": {
+        "0": 0.9267863990422037,
+        "1": 0.9319570542866906,
+        "5": 0.9526396752646383,
+        "50": 1.0140328329046981,
+        "95": 1.0438785559415358,
+        "99": 1.045966446857244,
+        "100": 1.0464884195861712
+      },
+      "fraction_outside_ppo_bounds": 0.0,
+      "sequence_logprob_differences": [
+        0.06802665069699287
+      ],
+      "sampled_reverse_kl_estimate": -0.00850333133712411,
+      "full_distribution_kl": null,
+      "kl_note": "A sampled log-ratio mean is not a full-distribution KL and can be negative in finite samples."
+    }
+  },
+  {
+    "source": "experiments/qwen-ppo-consistency/1796723097/hf/case-001.json",
+    "replay": "experiments/qwen-ppo-consistency/1796723097/replay/hf/case-001.json",
+    "sha256": [
+      "3447b6f3020b063a3075c43f2c4cfa5fedbb403fa913825d3ddcf6c31af95bfa",
+      "b02da574599d6e5488537a597ca45045cef7fbf3f88905a2092dd89d55c4e005"
+    ],
+    "config": {
+      "batch": 1,
+      "prompt_tokens": 64,
+      "response_tokens": 8,
+      "seed": 22
+    },
+    "summary": {
+      "tokens": 8,
+      "sequences": 1,
+      "mean_absolute_logprob_difference": 0.04582961113192141,
+      "median_absolute_logprob_difference": 0.013841245323419571,
+      "p95_absolute_logprob_difference": 0.16121586561202994,
+      "p99_absolute_logprob_difference": 0.20241033315658566,
+      "max_absolute_logprob_difference": 0.2127089500427246,
+      "ratio_percentiles": {
+        "0": 0.8083913852585027,
+        "1": 0.817947605152814,
+        "5": 0.8561724847300587,
+        "50": 1.0002664478920025,
+        "95": 1.0507296623678035,
+        "99": 1.064373456035273,
+        "100": 1.0677844044521403
+      },
+      "fraction_outside_ppo_bounds": 0.0,
+      "sequence_logprob_differences": [
+        -0.18996518664062023
+      ],
+      "sampled_reverse_kl_estimate": 0.02374564833007753,
+      "full_distribution_kl": null,
+      "kl_note": "A sampled log-ratio mean is not a full-distribution KL and can be negative in finite samples."
+    }
+  },
+  {
+    "source": "experiments/qwen-ppo-consistency/1796723097/hf/case-002.json",
+    "replay": "experiments/qwen-ppo-consistency/1796723097/replay/hf/case-002.json",
+    "sha256": [
+      "76ecc07aa9ef97d70483f6ccbd28b866af3fcc6cf640d8de9f8152cbd2aa13d9",
+      "502c5571c7345cdc43e610da97513668550c681c764d2ed46aeed28d2a946d98"
+    ],
+    "config": {
+      "batch": 1,
+      "prompt_tokens": 256,
+      "response_tokens": 30,
+      "seed": 11
+    },
+    "summary": {
+      "tokens": 30,
+      "sequences": 1,
+      "mean_absolute_logprob_difference": 0.07453140369865044,
+      "median_absolute_logprob_difference": 0.019097432494163513,
+      "p95_absolute_logprob_difference": 0.22528893947601275,
+      "p99_absolute_logprob_difference": 0.885306357592345,
+      "max_absolute_logprob_difference": 1.1276263743638992,
+      "ratio_percentiles": {
+        "0": 0.3238009271620563,
+        "1": 0.4464528476337744,
+        "5": 0.8334493562492411,
+        "50": 1.0008424120511599,
+        "95": 1.0936349864457835,
+        "99": 1.1443357536103707,
+        "100": 1.1545425165576568
+      },
+      "fraction_outside_ppo_bounds": 0.06666666666666667,
+      "sequence_logprob_differences": [
+        -1.185735790133549
+      ],
+      "sampled_reverse_kl_estimate": 0.039524526337784964,
+      "full_distribution_kl": null,
+      "kl_note": "A sampled log-ratio mean is not a full-distribution KL and can be negative in finite samples."
+    }
+  },
+  {
+    "source": "experiments/qwen-ppo-consistency/1796723097/hf/case-003.json",
+    "replay": "experiments/qwen-ppo-consistency/1796723097/replay/hf/case-003.json",
+    "sha256": [
+      "06855186798981251bcc4b6fa4a920188326a5be0618ea8dd3c0e01313932829",
+      "7d57223a11200aab07510909518a8a69756dc10baf10e948b4db0a2f43358942"
+    ],
+    "config": {
+      "batch": 1,
+      "prompt_tokens": 256,
+      "response_tokens": 30,
+      "seed": 22
+    },
+    "summary": {
+      "tokens": 30,
+      "sequences": 1,
+      "mean_absolute_logprob_difference": 0.06302088343072683,
+      "median_absolute_logprob_difference": 0.0023813482839614153,
+      "p95_absolute_logprob_difference": 0.24093530178069994,
+      "p99_absolute_logprob_difference": 0.9039405147731311,
+      "max_absolute_logprob_difference": 1.1276263743638992,
+      "ratio_percentiles": {
+        "0": 0.3238009271620563,
+        "1": 0.43297563421291985,
+        "5": 0.8007955538246307,
+        "50": 0.9994000387907596,
+        "95": 1.0372197011376563,
+        "99": 1.0870478464367288,
+        "100": 1.1051036239408094
+      },
+      "fraction_outside_ppo_bounds": 0.06666666666666667,
+      "sequence_logprob_differences": [
+        -1.519751768792048
+      ],
+      "sampled_reverse_kl_estimate": 0.05065839229306827,
+      "full_distribution_kl": null,
+      "kl_note": "A sampled log-ratio mean is not a full-distribution KL and can be negative in finite samples."
+    }
+  },
+  {
+    "source": "experiments/qwen-ppo-consistency/1796723097/hf/case-004.json",
+    "replay": "experiments/qwen-ppo-consistency/1796723097/replay/hf/case-004.json",
+    "sha256": [
+      "b59cb294846e1dd7f9fda0c75382f714c304428431b976a52ee5e74300f384c2",
+      "8a5f02f85e5e87be88584cdcb17251b18dcb7e5e70404296eb82d9f396469951"
+    ],
+    "config": {
+      "batch": 1,
+      "prompt_tokens": 512,
+      "response_tokens": 64,
+      "seed": 11
+    },
+    "summary": {
+      "tokens": 64,
+      "sequences": 1,
+      "mean_absolute_logprob_difference": 0.06780511750168472,
+      "median_absolute_logprob_difference": 0.0042476169764995575,
+      "p95_absolute_logprob_difference": 0.23740777969360335,
+      "p99_absolute_logprob_difference": 0.7899242335930436,
+      "max_absolute_logprob_difference": 1.5223395712673664,
+      "ratio_percentiles": {
+        "0": 0.21820079300914863,
+        "1": 0.5203690467686167,
+        "5": 0.7901459556714696,
+        "50": 0.9999890934318989,
+        "95": 1.0820964364344279,
+        "99": 1.1821915037663744,
+        "100": 1.2382715636574628
+      },
+      "fraction_outside_ppo_bounds": 0.078125,
+      "sequence_logprob_differences": [
+        -2.9436860182945566
+      ],
+      "sampled_reverse_kl_estimate": 0.045995094035852446,
+      "full_distribution_kl": null,
+      "kl_note": "A sampled log-ratio mean is not a full-distribution KL and can be negative in finite samples."
+    }
+  },
+  {
+    "source": "experiments/qwen-ppo-consistency/1796723097/hf/case-005.json",
+    "replay": "experiments/qwen-ppo-consistency/1796723097/replay/hf/case-005.json",
+    "sha256": [
+      "329e195c377f050f598f699b5dcbb1754ca7084b735418bc6acb34b9aebcf6cd",
+      "085f8f60f3f777b1f8b20982119fb5e6a474fa476e87a7b2689d8fcc4c7a2702"
+    ],
+    "config": {
+      "batch": 1,
+      "prompt_tokens": 512,
+      "response_tokens": 64,
+      "seed": 22
+    },
+    "summary": {
+      "tokens": 64,
+      "sequences": 1,
+      "mean_absolute_logprob_difference": 0.042242056497542535,
+      "median_absolute_logprob_difference": 0.0009225883986800909,
+      "p95_absolute_logprob_difference": 0.13365211710333805,
+      "p99_absolute_logprob_difference": 0.6773943215981091,
+      "max_absolute_logprob_difference": 1.5223395712673664,
+      "ratio_percentiles": {
+        "0": 0.21820079300914863,
+        "1": 0.6063462335678105,
+        "5": 0.9536021035124025,
+        "50": 1.0000005960394631,
+        "95": 1.0881746787939415,
+        "99": 1.1545928174463662,
+        "100": 1.163680519549332
+      },
+      "fraction_outside_ppo_bounds": 0.015625,
+      "sequence_logprob_differences": [
+        -1.0730129988787667
+      ],
+      "sampled_reverse_kl_estimate": 0.01676582810748073,
+      "full_distribution_kl": null,
+      "kl_note": "A sampled log-ratio mean is not a full-distribution KL and can be negative in finite samples."
+    }
+  },
+  {
+    "source": "experiments/qwen-ppo-consistency/1796723097/hf/case-006.json",
+    "replay": "experiments/qwen-ppo-consistency/1796723097/replay/hf/case-006.json",
+    "sha256": [
+      "5f4fdd023d13e23ad03b1abbb961e338707206fe79f321c70b96db2f7c793891",
+      "9a6099eb20e40e1600da0b15a1d83b91028d97cc44e9d5a0579cca784d5de794"
+    ],
+    "config": {
+      "batch": 4,
+      "prompt_tokens": 64,
+      "response_tokens": 8,
+      "seed": 11
+    },
+    "summary": {
+      "tokens": 32,
+      "sequences": 4,
+      "mean_absolute_logprob_difference": 0.029224126060881872,
+      "median_absolute_logprob_difference": 0.006617754697799683,
+      "p95_absolute_logprob_difference": 0.09472968876361847,
+      "p99_absolute_logprob_difference": 0.13650258243083963,
+      "max_absolute_logprob_difference": 0.15527009963989258,
+      "ratio_percentiles": {
+        "0": 0.9096187515969518,
+        "1": 0.9096187684043782,
+        "5": 0.9194605155736632,
+        "50": 0.9999375791213779,
+        "95": 1.0576650581336424,
+        "99": 1.1354422111318292,
+        "100": 1.167973387696324
+      },
+      "fraction_outside_ppo_bounds": 0.0,
+      "sequence_logprob_differences": [
+        0.14582615159451962,
+        0.09296089736744761,
+        -0.1507667116684388,
+        -0.22896384820342064
+      ],
+      "sampled_reverse_kl_estimate": 0.004404484715934132,
+      "full_distribution_kl": null,
+      "kl_note": "A sampled log-ratio mean is not a full-distribution KL and can be negative in finite samples."
+    }
+  },
+  {
+    "source": "experiments/qwen-ppo-consistency/1796723097/hf/case-007.json",
+    "replay": "experiments/qwen-ppo-consistency/1796723097/replay/hf/case-007.json",
+    "sha256": [
+      "4da054cdecc879694b419233aefd7a090847cbfafde234b85de8402653488bbb",
+      "2f24f30a0e536a360d7db13ce35e6640d2d3607a642fd15b8ac8960fc70744ca"
+    ],
+    "config": {
+      "batch": 4,
+      "prompt_tokens": 64,
+      "response_tokens": 8,
+      "seed": 22
+    },
+    "summary": {
+      "tokens": 32,
+      "sequences": 4,
+      "mean_absolute_logprob_difference": 0.0201521197446084,
+      "median_absolute_logprob_difference": 0.0017201174050569534,
+      "p95_absolute_logprob_difference": 0.08401511013507841,
+      "p99_absolute_logprob_difference": 0.09472970306873321,
+      "max_absolute_logprob_difference": 0.0947297215461731,
+      "ratio_percentiles": {
+        "0": 0.9096187515969518,
+        "1": 0.9096187684043782,
+        "5": 0.9194605155736632,
+        "50": 0.9999375791213779,
+        "95": 1.0297872277454545,
+        "99": 1.0476382492382725,
+        "100": 1.0510097212149234
+      },
+      "fraction_outside_ppo_bounds": 0.0,
+      "sequence_logprob_differences": [
+        -0.20435016602277756,
+        0.057716330513358116,
+        -0.1507667116684388,
+        -0.04306827858090401
+      ],
+      "sampled_reverse_kl_estimate": 0.01063965080496132,
+      "full_distribution_kl": null,
+      "kl_note": "A sampled log-ratio mean is not a full-distribution KL and can be negative in finite samples."
+    }
+  },
+  {
+    "source": "experiments/qwen-ppo-consistency/1796723097/hf/case-008.json",
+    "replay": "experiments/qwen-ppo-consistency/1796723097/replay/hf/case-008.json",
+    "sha256": [
+      "2efd9815b981e58450e73cda0c359fc19cec7a98a8a87164852dbb649c3844d6",
+      "5730a66ceb794a0f3d1cbd81887d2364a6d0930b405cdbe5b7def965f71c8ee0"
+    ],
+    "config": {
+      "batch": 4,
+      "prompt_tokens": 256,
+      "response_tokens": 30,
+      "seed": 11
+    },
+    "summary": {
+      "tokens": 120,
+      "sequences": 4,
+      "mean_absolute_logprob_difference": 0.06897712191633029,
+      "median_absolute_logprob_difference": 0.012368505820631981,
+      "p95_absolute_logprob_difference": 0.2376731816679239,
+      "p99_absolute_logprob_difference": 0.9256715804338466,
+      "max_absolute_logprob_difference": 1.7521828413009644,
+      "ratio_percentiles": {
+        "0": 0.17339503620729116,
+        "1": 0.6153650639704306,
+        "5": 0.8785758794867855,
+        "50": 1.0000001788103035,
+        "95": 1.154499540741941,
+        "99": 1.2969010894914161,
+        "100": 2.7534668075106388
+      },
+      "fraction_outside_ppo_bounds": 0.08333333333333333,
+      "sequence_logprob_differences": [
+        1.5666507834175718,
+        -0.08363788144197315,
+        -2.602740268760975,
+        -0.4737600501102861
+      ],
+      "sampled_reverse_kl_estimate": 0.013279061807463854,
+      "full_distribution_kl": null,
+      "kl_note": "A sampled log-ratio mean is not a full-distribution KL and can be negative in finite samples."
+    }
+  },
+  {
+    "source": "experiments/qwen-ppo-consistency/1796723097/hf/case-009.json",
+    "replay": "experiments/qwen-ppo-consistency/1796723097/replay/hf/case-009.json",
+    "sha256": [
+      "2ac1556bd79a9368334464c82e59c9aa8f2b8ae4f97b1764bed1708493b0523c",
+      "7ee2f7aa3dcb1a680c897cc39d6244d698508b6cfc13463fde75d42fe916538f"
+    ],
+    "config": {
+      "batch": 4,
+      "prompt_tokens": 256,
+      "response_tokens": 30,
+      "seed": 22
+    },
+    "summary": {
+      "tokens": 120,
+      "sequences": 4,
+      "mean_absolute_logprob_difference": 0.06292035633293078,
+      "median_absolute_logprob_difference": 0.019785016775131226,
+      "p95_absolute_logprob_difference": 0.2371392846107483,
+      "p99_absolute_logprob_difference": 0.5555596181005248,
+      "max_absolute_logprob_difference": 0.6278259754180908,
+      "ratio_percentiles": {
+        "0": 0.533750928203379,
+        "1": 0.7888814013261145,
+        "5": 0.8673880530508303,
+        "50": 0.9999992859509879,
+        "95": 1.1822602941300042,
+        "99": 1.2812257357246633,
+        "100": 1.8733834081212795
+      },
+      "fraction_outside_ppo_bounds": 0.075,
+      "sequence_logprob_differences": [
+        0.24487131091882475,
+        -0.46862866333685815,
+        -0.40436401867918903,
+        -0.1457343271249556
+      ],
+      "sampled_reverse_kl_estimate": 0.006448797485184817,
+      "full_distribution_kl": null,
+      "kl_note": "A sampled log-ratio mean is not a full-distribution KL and can be negative in finite samples."
+    }
+  },
+  {
+    "source": "experiments/qwen-ppo-consistency/1796723097/hf/case-010.json",
+    "replay": "experiments/qwen-ppo-consistency/1796723097/replay/hf/case-010.json",
+    "sha256": [
+      "a548a4748488cb9810f119a7951bdf9c6cb57b7258ca2e6acc499aae028370b1",
+      "a0e88ffd6886310034f936c13a3a047b7b2368e94d47bebdc83d86fba719dcc4"
+    ],
+    "config": {
+      "batch": 4,
+      "prompt_tokens": 512,
+      "response_tokens": 64,
+      "seed": 11
+    },
+    "summary": {
+      "tokens": 256,
+      "sequences": 4,
+      "mean_absolute_logprob_difference": 0.05757582460294941,
+      "median_absolute_logprob_difference": 0.006528027355670929,
+      "p95_absolute_logprob_difference": 0.23782020807266235,
+      "p99_absolute_logprob_difference": 0.8710171952843666,
+      "max_absolute_logprob_difference": 2.7907938957214355,
+      "ratio_percentiles": {
+        "0": 0.06137247122693348,
+        "1": 0.4185256103755983,
+        "5": 0.9081779618114227,
+        "50": 1.000000119209183,
+        "95": 1.1568727960025342,
+        "99": 1.3769687274481184,
+        "100": 1.5979101100652466
+      },
+      "fraction_outside_ppo_bounds": 0.0703125,
+      "sequence_logprob_differences": [
+        0.2933230213227489,
+        -3.3243464462575503,
+        0.6279218904539903,
+        -0.6208994570165487
+      ],
+      "sampled_reverse_kl_estimate": 0.011812503873036562,
+      "full_distribution_kl": null,
+      "kl_note": "A sampled log-ratio mean is not a full-distribution KL and can be negative in finite samples."
+    }
+  },
+  {
+    "source": "experiments/qwen-ppo-consistency/1796723097/hf/case-011.json",
+    "replay": "experiments/qwen-ppo-consistency/1796723097/replay/hf/case-011.json",
+    "sha256": [
+      "6ecfe919f113982b4efc3c5d3088b5057293ef4a4e4a9ef31f8eea658e1b29fd",
+      "352c0349bd7be6476a8c66441c9eed872b6c15e154f41fcff30efdb76e48fc70"
+    ],
+    "config": {
+      "batch": 4,
+      "prompt_tokens": 512,
+      "response_tokens": 64,
+      "seed": 22
+    },
+    "summary": {
+      "tokens": 208,
+      "sequences": 4,
+      "mean_absolute_logprob_difference": 0.10563124058793687,
+      "median_absolute_logprob_difference": 0.007605472579598427,
+      "p95_absolute_logprob_difference": 0.21234928369522044,
+      "p99_absolute_logprob_difference": 2.0409251358360136,
+      "max_absolute_logprob_difference": 5.367615640163422,
+      "ratio_percentiles": {
+        "0": 0.004665241674342897,
+        "1": 0.4185256103755983,
+        "5": 0.8955442534615462,
+        "50": 1.0,
+        "95": 1.1077862512074474,
+        "99": 1.582444213282049,
+        "100": 8.406310911547841
+      },
+      "fraction_outside_ppo_bounds": 0.052884615384615384,
+      "sequence_logprob_differences": [
+        -5.931027704533335,
+        -0.2784128357774307,
+        -5.648558710467114,
+        2.0160528844571672
+      ],
+      "sampled_reverse_kl_estimate": 0.04731704983808035,
+      "full_distribution_kl": null,
+      "kl_note": "A sampled log-ratio mean is not a full-distribution KL and can be negative in finite samples."
+    }
+  },
+  {
+    "source": "experiments/qwen-ppo-consistency/1796723097/sglang/case-000.json",
+    "replay": "experiments/qwen-ppo-consistency/1796723097/replay/sglang/case-000.json",
+    "sha256": [
+      "dca9f3bd8ec20117cd38507ada2d1fb2be70553be880ebbf4e061dcd5f65574d",
+      "8812308ddbd125b8948e3530adc9fb503532c890e87bebe21639c8b5374d4da8"
+    ],
+    "config": {
+      "batch": 1,
+      "prompt_tokens": 64,
+      "response_tokens": 8,
+      "seed": 11
+    },
+    "summary": {
+      "tokens": 8,
+      "sequences": 1,
+      "mean_absolute_logprob_difference": 0.036296939936050876,
+      "median_absolute_logprob_difference": 0.005783431231975555,
+      "p95_absolute_logprob_difference": 0.14645210802555078,
+      "p99_absolute_logprob_difference": 0.17527321159839626,
+      "max_absolute_logprob_difference": 0.18247848749160767,
+      "ratio_percentiles": {
+        "0": 0.8332025680127707,
+        "1": 0.8395258774304026,
+        "5": 0.8648191151009303,
+        "50": 0.9996180761627529,
+        "95": 1.0108478618568706,
+        "99": 1.015520774126522,
+        "100": 1.0166890021939348
+      },
+      "fraction_outside_ppo_bounds": 0.0,
+      "sequence_logprob_differences": [
+        -0.2572729177218207
+      ],
+      "sampled_reverse_kl_estimate": 0.03215911471522759,
+      "full_distribution_kl": null,
+      "kl_note": "A sampled log-ratio mean is not a full-distribution KL and can be negative in finite samples."
+    }
+  },
+  {
+    "source": "experiments/qwen-ppo-consistency/1796723097/sglang/case-001.json",
+    "replay": "experiments/qwen-ppo-consistency/1796723097/replay/sglang/case-001.json",
+    "sha256": [
+      "f54add1b21b195ae7a61c64d526c8f315be256469844e462ec16fd1951718d39",
+      "3686608b2f655f719ec14938d7f5426cc2ed4a6e06572a5907cc1e7b1e230214"
+    ],
+    "config": {
+      "batch": 1,
+      "prompt_tokens": 64,
+      "response_tokens": 8,
+      "seed": 22
+    },
+    "summary": {
+      "tokens": 8,
+      "sequences": 1,
+      "mean_absolute_logprob_difference": 0.03459477424621582,
+      "median_absolute_logprob_difference": 0.006633162498474121,
+      "p95_absolute_logprob_difference": 0.14287641644477836,
+      "p99_absolute_logprob_difference": 0.1825924456119537,
+      "max_absolute_logprob_difference": 0.19252145290374756,
+      "ratio_percentiles": {
+        "0": 0.9928372173079222,
+        "1": 0.9929144587053518,
+        "5": 0.99322342429507,
+        "50": 0.9994350438877886,
+        "95": 1.1561912479971272,
+        "99": 1.2010802582694708,
+        "100": 1.2123025108375567
+      },
+      "fraction_outside_ppo_bounds": 0.125,
+      "sequence_logprob_differences": [
+        0.2455146312713623
+      ],
+      "sampled_reverse_kl_estimate": -0.030689328908920288,
+      "full_distribution_kl": null,
+      "kl_note": "A sampled log-ratio mean is not a full-distribution KL and can be negative in finite samples."
+    }
+  },
+  {
+    "source": "experiments/qwen-ppo-consistency/1796723097/sglang/case-002.json",
+    "replay": "experiments/qwen-ppo-consistency/1796723097/replay/sglang/case-002.json",
+    "sha256": [
+      "184b244946ccbd2d899ad11c2ce930575c68ab40b6ce725a8f801828dbedbe52",
+      "df6f76002e9cfe3efdcf5ce46e8365f48133b8d8c96c3ff929b7c91bd1559b44"
+    ],
+    "config": {
+      "batch": 1,
+      "prompt_tokens": 256,
+      "response_tokens": 30,
+      "seed": 11
+    },
+    "summary": {
+      "tokens": 30,
+      "sequences": 1,
+      "mean_absolute_logprob_difference": 0.14630959484262954,
+      "median_absolute_logprob_difference": 0.01738886535167694,
+      "p95_absolute_logprob_difference": 0.26571598127484297,
+      "p99_absolute_logprob_difference": 1.8635493443906326,
+      "max_absolute_logprob_difference": 2.500544548034668,
+      "ratio_percentiles": {
+        "0": 0.73785395785089,
+        "1": 0.7568598865566117,
+        "5": 0.8043393668260499,
+        "50": 1.0000019006565672,
+        "95": 1.1983493843548279,
+        "99": 9.014268569048532,
+        "100": 12.189129720428111
+      },
+      "fraction_outside_ppo_bounds": 0.1,
+      "sequence_logprob_differences": [
+        1.9448090802870865
+      ],
+      "sampled_reverse_kl_estimate": -0.06482696934290288,
+      "full_distribution_kl": null,
+      "kl_note": "A sampled log-ratio mean is not a full-distribution KL and can be negative in finite samples."
+    }
+  },
+  {
+    "source": "experiments/qwen-ppo-consistency/1796723097/sglang/case-003.json",
+    "replay": "experiments/qwen-ppo-consistency/1796723097/replay/sglang/case-003.json",
+    "sha256": [
+      "e7b203a4455ee9876cc981b5ed5d95b6db1bb8392edab5f92c33f6fc11284556",
+      "8cac5662c5a2d57894c1c7c8519d105da81ae672ba08542e0c29ca9b8857cece"
+    ],
+    "config": {
+      "batch": 1,
+      "prompt_tokens": 256,
+      "response_tokens": 30,
+      "seed": 22
+    },
+    "summary": {
+      "tokens": 30,
+      "sequences": 1,
+      "mean_absolute_logprob_difference": 0.07955738525197376,
+      "median_absolute_logprob_difference": 0.013263978064060211,
+      "p95_absolute_logprob_difference": 0.14419310092925994,
+      "p99_absolute_logprob_difference": 1.171957805156709,
+      "max_absolute_logprob_difference": 1.570990800857544,
+      "ratio_percentiles": {
+        "0": 0.8228223537967442,
+        "1": 0.8524961112553148,
+        "5": 0.9459344893219214,
+        "50": 0.9999824757765581,
+        "95": 1.0850789524750621,
+        "99": 3.7309098017862943,
+        "100": 4.811412985017313
+      },
+      "fraction_outside_ppo_bounds": 0.03333333333333333,
+      "sequence_logprob_differences": [
+        1.5587792907899711
+      ],
+      "sampled_reverse_kl_estimate": -0.051959309692999035,
+      "full_distribution_kl": null,
+      "kl_note": "A sampled log-ratio mean is not a full-distribution KL and can be negative in finite samples."
+    }
+  },
+  {
+    "source": "experiments/qwen-ppo-consistency/1796723097/sglang/case-004.json",
+    "replay": "experiments/qwen-ppo-consistency/1796723097/replay/sglang/case-004.json",
+    "sha256": [
+      "c57217236991a547aeb8d96cbf4ac484ef6a649cbf2d2adeee4e03c1f8d80af6",
+      "fe267e1713215bc9c77afca1820083f656e9f741419b94b3021b6d5e88a89b80"
+    ],
+    "config": {
+      "batch": 1,
+      "prompt_tokens": 512,
+      "response_tokens": 64,
+      "seed": 11
+    },
+    "summary": {
+      "tokens": 64,
+      "sequences": 1,
+      "mean_absolute_logprob_difference": 0.055690307479565604,
+      "median_absolute_logprob_difference": 0.004960333928465843,
+      "p95_absolute_logprob_difference": 0.17413829565048194,
+      "p99_absolute_logprob_difference": 0.7680871608853321,
+      "max_absolute_logprob_difference": 1.2302919924259186,
+      "ratio_percentiles": {
+        "0": 0.8144057959160124,
+        "1": 0.8274073368182099,
+        "5": 0.8887069629259029,
+        "50": 1.0000552965657468,
+        "95": 1.1067484437348143,
+        "99": 2.3014281483256998,
+        "100": 3.422228655262087
+      },
+      "fraction_outside_ppo_bounds": 0.03125,
+      "sequence_logprob_differences": [
+        1.3466676103971622
+      ],
+      "sampled_reverse_kl_estimate": -0.02104168141245566,
+      "full_distribution_kl": null,
+      "kl_note": "A sampled log-ratio mean is not a full-distribution KL and can be negative in finite samples."
+    }
+  },
+  {
+    "source": "experiments/qwen-ppo-consistency/1796723097/sglang/case-005.json",
+    "replay": "experiments/qwen-ppo-consistency/1796723097/replay/sglang/case-005.json",
+    "sha256": [
+      "b3a8dc4295d3053f4b3cba694221b0a8f604db51670149ad12d6f932bbe4baad",
+      "6512a1d876afe3a3e8501872ad93a4030b2cd719107c59591281d709d5051796"
+    ],
+    "config": {
+      "batch": 1,
+      "prompt_tokens": 512,
+      "response_tokens": 64,
+      "seed": 22
+    },
+    "summary": {
+      "tokens": 64,
+      "sequences": 1,
+      "mean_absolute_logprob_difference": 0.04655531579189187,
+      "median_absolute_logprob_difference": 0.0030261576175689697,
+      "p95_absolute_logprob_difference": 0.17574830651283227,
+      "p99_absolute_logprob_difference": 0.639053166210649,
+      "max_absolute_logprob_difference": 1.2302919924259186,
+      "ratio_percentiles": {
+        "0": 0.7469047103539078,
+        "1": 0.7624188060243419,
+        "5": 0.9329152496475043,
+        "50": 0.9999983391685869,
+        "95": 1.109007854238133,
+        "99": 2.0245762002699204,
+        "100": 3.422228655262087
+      },
+      "fraction_outside_ppo_bounds": 0.0625,
+      "sequence_logprob_differences": [
+        0.7077863394515589
+      ],
+      "sampled_reverse_kl_estimate": -0.011059161553930608,
+      "full_distribution_kl": null,
+      "kl_note": "A sampled log-ratio mean is not a full-distribution KL and can be negative in finite samples."
+    }
+  },
+  {
+    "source": "experiments/qwen-ppo-consistency/1796723097/sglang/case-006.json",
+    "replay": "experiments/qwen-ppo-consistency/1796723097/replay/sglang/case-006.json",
+    "sha256": [
+      "61eff83abd5ab989b14893ae2907a4bfe37bf886f9a7248807369da0eddf963c",
+      "20e0d3fbe048c62b38b50110181511cfcff76cbb0e7fcd777026e820e6663be0"
+    ],
+    "config": {
+      "batch": 4,
+      "prompt_tokens": 64,
+      "response_tokens": 8,
+      "seed": 11
+    },
+    "summary": {
+      "tokens": 32,
+      "sequences": 4,
+      "mean_absolute_logprob_difference": 0.03621927025800176,
+      "median_absolute_logprob_difference": 0.013005077838897705,
+      "p95_absolute_logprob_difference": 0.11654420495033262,
+      "p99_absolute_logprob_difference": 0.1342197847366333,
+      "max_absolute_logprob_difference": 0.13500189781188965,
+      "ratio_percentiles": {
+        "0": 0.875921369947949,
+        "1": 0.8882439189946035,
+        "5": 0.9232542317535136,
+        "50": 0.998968413300566,
+        "95": 1.1035030282606526,
+        "99": 1.1335383740059037,
+        "100": 1.144538956468893
+      },
+      "fraction_outside_ppo_bounds": 0.0,
+      "sequence_logprob_differences": [
+        -0.04796098679753413,
+        -0.2907590321265161,
+        0.013719665352255106,
+        0.15641346434131265
+      ],
+      "sampled_reverse_kl_estimate": 0.005268340288452578,
+      "full_distribution_kl": null,
+      "kl_note": "A sampled log-ratio mean is not a full-distribution KL and can be negative in finite samples."
+    }
+  },
+  {
+    "source": "experiments/qwen-ppo-consistency/1796723097/sglang/case-007.json",
+    "replay": "experiments/qwen-ppo-consistency/1796723097/replay/sglang/case-007.json",
+    "sha256": [
+      "b21eb99b021b4cdf639f8fc4b446d9c0cb935c1b160457fad01539e882835655",
+      "b89a23fcb8767c74d55d15c78035fd678077041d456b067eef22b5152c6df64c"
+    ],
+    "config": {
+      "batch": 4,
+      "prompt_tokens": 64,
+      "response_tokens": 8,
+      "seed": 22
+    },
+    "summary": {
+      "tokens": 32,
+      "sequences": 4,
+      "mean_absolute_logprob_difference": 0.03502860815206077,
+      "median_absolute_logprob_difference": 0.01696213334798813,
+      "p95_absolute_logprob_difference": 0.11656620502471923,
+      "p99_absolute_logprob_difference": 0.1369449853897095,
+      "max_absolute_logprob_difference": 0.14472103118896484,
+      "ratio_percentiles": {
+        "0": 0.8872424362027819,
+        "1": 0.8887823870385781,
+        "5": 0.897602220403222,
+        "50": 0.998968413300566,
+        "95": 1.0826471282291095,
+        "99": 1.1394619844212648,
+        "100": 1.1557171162629907
+      },
+      "fraction_outside_ppo_bounds": 0.0,
+      "sequence_logprob_differences": [
+        0.07383256265893579,
+        -0.07873006677255034,
+        0.04280410194769502,
+        -0.044533681124448776
+      ],
+      "sampled_reverse_kl_estimate": 0.00020709635282400995,
+      "full_distribution_kl": null,
+      "kl_note": "A sampled log-ratio mean is not a full-distribution KL and can be negative in finite samples."
+    }
+  },
+  {
+    "source": "experiments/qwen-ppo-consistency/1796723097/sglang/case-008.json",
+    "replay": "experiments/qwen-ppo-consistency/1796723097/replay/sglang/case-008.json",
+    "sha256": [
+      "85d4bd50a3ea78981244721fdad842d3e3ea39f6ff8057a69b2085c46e24a570",
+      "337051125210700c1df7a82c998a0123b1fd0bed2ac203942d29c7150c28d0b4"
+    ],
+    "config": {
+      "batch": 4,
+      "prompt_tokens": 256,
+      "response_tokens": 30,
+      "seed": 11
+    },
+    "summary": {
+      "tokens": 120,
+      "sequences": 4,
+      "mean_absolute_logprob_difference": 0.09976756321023003,
+      "median_absolute_logprob_difference": 0.006737802177667618,
+      "p95_absolute_logprob_difference": 0.36700122617185116,
+      "p99_absolute_logprob_difference": 2.339583482146267,
+      "max_absolute_logprob_difference": 2.6839584708213806,
+      "ratio_percentiles": {
+        "0": 0.06829228537591209,
+        "1": 0.13480152995770897,
+        "5": 0.6928087955412275,
+        "50": 0.9999855260204824,
+        "95": 1.1047499693852705,
+        "99": 1.194729054590978,
+        "100": 1.2105096503599344
+      },
+      "fraction_outside_ppo_bounds": 0.10833333333333334,
+      "sequence_logprob_differences": [
+        -1.6313715596033944,
+        -3.46040470211301,
+        -0.09765372262336314,
+        -3.446528721455252
+      ],
+      "sampled_reverse_kl_estimate": 0.07196632254829183,
+      "full_distribution_kl": null,
+      "kl_note": "A sampled log-ratio mean is not a full-distribution KL and can be negative in finite samples."
+    }
+  },
+  {
+    "source": "experiments/qwen-ppo-consistency/1796723097/sglang/case-009.json",
+    "replay": "experiments/qwen-ppo-consistency/1796723097/replay/sglang/case-009.json",
+    "sha256": [
+      "87c95ebc2460f18d01cbfe209db7ec3dfe6490a92acde841ecf36b020a12d7b2",
+      "4bcdfc5d99902fae86a976df9b643be22f0e77235fd2e9126f50608de7251d2f"
+    ],
+    "config": {
+      "batch": 4,
+      "prompt_tokens": 256,
+      "response_tokens": 30,
+      "seed": 22
+    },
+    "summary": {
+      "tokens": 120,
+      "sequences": 4,
+      "mean_absolute_logprob_difference": 0.21107472331177207,
+      "median_absolute_logprob_difference": 0.00548558821901679,
+      "p95_absolute_logprob_difference": 0.5437999580055464,
+      "p99_absolute_logprob_difference": 2.9464310604333885,
+      "max_absolute_logprob_difference": 11.10160879790783,
+      "ratio_percentiles": {
+        "0": 1.5088030691517914e-05,
+        "1": 0.12683242261100627,
+        "5": 0.6928087955412275,
+        "50": 1.000000000000199,
+        "95": 1.1984922921848848,
+        "99": 2.562649198133689,
+        "100": 20.246839451663302
+      },
+      "fraction_outside_ppo_bounds": 0.13333333333333333,
+      "sequence_logprob_differences": [
+        3.6188344461479574,
+        -3.901091931855774,
+        0.13266377212130465,
+        -11.75602488189179
+      ],
+      "sampled_reverse_kl_estimate": 0.09921348829565252,
+      "full_distribution_kl": null,
+      "kl_note": "A sampled log-ratio mean is not a full-distribution KL and can be negative in finite samples."
+    }
+  },
+  {
+    "source": "experiments/qwen-ppo-consistency/1796723097/sglang/case-010.json",
+    "replay": "experiments/qwen-ppo-consistency/1796723097/replay/sglang/case-010.json",
+    "sha256": [
+      "37c50243fedf3a8501489eebf94e2cf23b71a416f23d853ec4f8825562888748",
+      "ec6cbae643caf0632378b7d5b47a249cd46a5290489cbde21dfc7afdb6f36abd"
+    ],
+    "config": {
+      "batch": 4,
+      "prompt_tokens": 512,
+      "response_tokens": 64,
+      "seed": 11
+    },
+    "summary": {
+      "tokens": 256,
+      "sequences": 4,
+      "mean_absolute_logprob_difference": 0.04150593085146781,
+      "median_absolute_logprob_difference": 0.006696118041872978,
+      "p95_absolute_logprob_difference": 0.18628112971782684,
+      "p99_absolute_logprob_difference": 0.41896082162856924,
+      "max_absolute_logprob_difference": 0.7306089401245117,
+      "ratio_percentiles": {
+        "0": 0.48161562569951305,
+        "1": 0.6588086432335514,
+        "5": 0.8710183308693408,
+        "50": 0.9999597842419781,
+        "95": 1.0836210491585834,
+        "99": 1.1906026581916351,
+        "100": 1.3681267503093733
+      },
+      "fraction_outside_ppo_bounds": 0.05078125,
+      "sequence_logprob_differences": [
+        -2.493131174776863,
+        0.13950130262583116,
+        -0.6223461220033641,
+        -1.2720034976446186
+      ],
+      "sampled_reverse_kl_estimate": 0.0165936698898399,
+      "full_distribution_kl": null,
+      "kl_note": "A sampled log-ratio mean is not a full-distribution KL and can be negative in finite samples."
+    }
+  },
+  {
+    "source": "experiments/qwen-ppo-consistency/1796723097/sglang/case-011.json",
+    "replay": "experiments/qwen-ppo-consistency/1796723097/replay/sglang/case-011.json",
+    "sha256": [
+      "ab9859ed8e90e5ecf0f6ef056e3a79dc5bc0bb7c0a64df305ece4f83e65e4919",
+      "635d226c8b70db5506568f9d2ffa07a584a0ccff2157bac92d55fae865544193"
+    ],
+    "config": {
+      "batch": 4,
+      "prompt_tokens": 512,
+      "response_tokens": 64,
+      "seed": 22
+    },
+    "summary": {
+      "tokens": 256,
+      "sequences": 4,
+      "mean_absolute_logprob_difference": 0.048228762083176946,
+      "median_absolute_logprob_difference": 0.009818365797400475,
+      "p95_absolute_logprob_difference": 0.1854093372821808,
+      "p99_absolute_logprob_difference": 0.4000188708305355,
+      "max_absolute_logprob_difference": 0.7306089401245117,
+      "ratio_percentiles": {
+        "0": 0.48161562569951305,
+        "1": 0.7367999581863556,
+        "5": 0.8796434082896205,
+        "50": 1.000000539172253,
+        "95": 1.1352198571933796,
+        "99": 1.354377856517006,
+        "100": 1.6810037073638735
+      },
+      "fraction_outside_ppo_bounds": 0.05078125,
+      "sequence_logprob_differences": [
+        -1.676339085553991,
+        1.124412622921227,
+        -0.9792194978617772,
+        1.0072757102279866
+      ],
+      "sampled_reverse_kl_estimate": 0.002046368165103729,
+      "full_distribution_kl": null,
+      "kl_note": "A sampled log-ratio mean is not a full-distribution KL and can be negative in finite samples."
+    }
+  },
+  {
+    "source": "experiments/qwen-ppo-consistency/1796723097/vllm/case-000.json",
+    "replay": "experiments/qwen-ppo-consistency/1796723097/replay/vllm/case-000.json",
+    "sha256": [
+      "41de3a5c925064ccbd3956579c531dbc43aa9787d9c5d7c43790c4d15e71946c",
+      "aac3dfe17cf94a63aa177ed029029e2e4669ba59f3b22759a1be7253158a1a6d"
+    ],
+    "config": {
+      "batch": 1,
+      "prompt_tokens": 64,
+      "response_tokens": 8,
+      "seed": 11
+    },
+    "summary": {
+      "tokens": 8,
+      "sequences": 1,
+      "mean_absolute_logprob_difference": 0.07823265891056508,
+      "median_absolute_logprob_difference": 0.027149762958288193,
+      "p95_absolute_logprob_difference": 0.31146921515464765,
+      "p99_absolute_logprob_difference": 0.41863692164421074,
+      "max_absolute_logprob_difference": 0.44542884826660156,
+      "ratio_percentiles": {
+        "0": 0.9422766645594766,
+        "1": 0.9430833683838185,
+        "5": 0.946310183681186,
+        "50": 1.0011976674403982,
+        "95": 1.3873964623329251,
+        "99": 1.5264069347579778,
+        "100": 1.5611595528642412
+      },
+      "fraction_outside_ppo_bounds": 0.125,
+      "sequence_logprob_differences": [
+        0.4091569194570184
+      ],
+      "sampled_reverse_kl_estimate": -0.0511446149321273,
+      "full_distribution_kl": null,
+      "kl_note": "A sampled log-ratio mean is not a full-distribution KL and can be negative in finite samples."
+    }
+  },
+  {
+    "source": "experiments/qwen-ppo-consistency/1796723097/vllm/case-001.json",
+    "replay": "experiments/qwen-ppo-consistency/1796723097/replay/vllm/case-001.json",
+    "sha256": [
+      "b2a33256cf9aca98bc00fd323b8a4321db38b8dbe0e96648865a34f922783fc5",
+      "a60787270d0ee9a9ca51bdb97c7e132f56a0a8dee51c260c5414f313125aedd6"
+    ],
+    "config": {
+      "batch": 1,
+      "prompt_tokens": 64,
+      "response_tokens": 8,
+      "seed": 22
+    },
+    "summary": {
+      "tokens": 8,
+      "sequences": 1,
+      "mean_absolute_logprob_difference": 0.02359389408957213,
+      "median_absolute_logprob_difference": 0.009217686951160431,
+      "p95_absolute_logprob_difference": 0.06772345900535583,
+      "p99_absolute_logprob_difference": 0.06970170855522155,
+      "max_absolute_logprob_difference": 0.07019627094268799,
+      "ratio_percentiles": {
+        "0": 0.9322108360497532,
+        "1": 0.9326735049607431,
+        "5": 0.9345241806047028,
+        "50": 0.9910333563866924,
+        "95": 1.001177779529914,
+        "99": 1.001806271578165,
+        "100": 1.0019633945902278
+      },
+      "fraction_outside_ppo_bounds": 0.0,
+      "sequence_logprob_differences": [
+        -0.18482821341603994
+      ],
+      "sampled_reverse_kl_estimate": 0.023103526677004993,
+      "full_distribution_kl": null,
+      "kl_note": "A sampled log-ratio mean is not a full-distribution KL and can be negative in finite samples."
+    }
+  },
+  {
+    "source": "experiments/qwen-ppo-consistency/1796723097/vllm/case-002.json",
+    "replay": "experiments/qwen-ppo-consistency/1796723097/replay/vllm/case-002.json",
+    "sha256": [
+      "0ebe2146c105c0c3e2f061af5cd785610825f8439edc9de4691d1acad9af8d66",
+      "eacc4f0ffd18ff7ce89680daf14678ff90bac3860fbd6dba4aa4faabbab99e69"
+    ],
+    "config": {
+      "batch": 1,
+      "prompt_tokens": 256,
+      "response_tokens": 30,
+      "seed": 11
+    },
+    "summary": {
+      "tokens": 30,
+      "sequences": 1,
+      "mean_absolute_logprob_difference": 0.051684828964910896,
+      "median_absolute_logprob_difference": 0.01511894166469574,
+      "p95_absolute_logprob_difference": 0.1802747666835783,
+      "p99_absolute_logprob_difference": 0.2896021723747254,
+      "max_absolute_logprob_difference": 0.32246196269989014,
+      "ratio_percentiles": {
+        "0": 0.7243634841141386,
+        "1": 0.7651595675009879,
+        "5": 0.8684699264366386,
+        "50": 1.0000842478889078,
+        "95": 1.1255838304640595,
+        "99": 1.205629986402302,
+        "100": 1.232632764598808
+      },
+      "fraction_outside_ppo_bounds": 0.06666666666666667,
+      "sequence_logprob_differences": [
+        -0.14054264293736196
+      ],
+      "sampled_reverse_kl_estimate": 0.004684754764578732,
+      "full_distribution_kl": null,
+      "kl_note": "A sampled log-ratio mean is not a full-distribution KL and can be negative in finite samples."
+    }
+  },
+  {
+    "source": "experiments/qwen-ppo-consistency/1796723097/vllm/case-003.json",
+    "replay": "experiments/qwen-ppo-consistency/1796723097/replay/vllm/case-003.json",
+    "sha256": [
+      "db92481dbc3624b0dd21e70cd32b4fa3e2e4c1944409fa57fa9d8714cb4b8100",
+      "9905b88578da58f1a5b1a5f0b566205bc74f1b7575efc79bdf29972da3186df3"
+    ],
+    "config": {
+      "batch": 1,
+      "prompt_tokens": 256,
+      "response_tokens": 30,
+      "seed": 22
+    },
+    "summary": {
+      "tokens": 30,
+      "sequences": 1,
+      "mean_absolute_logprob_difference": 0.11813284705174283,
+      "median_absolute_logprob_difference": 0.0006785085424780846,
+      "p95_absolute_logprob_difference": 0.24717861115932444,
+      "p99_absolute_logprob_difference": 2.0290851897001287,
+      "max_absolute_logprob_difference": 2.7428054809570312,
+      "ratio_percentiles": {
+        "0": 0.0643894498847761,
+        "1": 0.264521284580244,
+        "5": 0.7815715314211044,
+        "50": 0.9999789725801493,
+        "95": 1.001299686012885,
+        "99": 1.0199493229623706,
+        "100": 1.027405504434981
+      },
+      "fraction_outside_ppo_bounds": 0.06666666666666667,
+      "sequence_logprob_differences": [
+        -3.4848908670576293
+      ],
+      "sampled_reverse_kl_estimate": 0.11616302890192097,
+      "full_distribution_kl": null,
+      "kl_note": "A sampled log-ratio mean is not a full-distribution KL and can be negative in finite samples."
+    }
+  },
+  {
+    "source": "experiments/qwen-ppo-consistency/1796723097/vllm/case-004.json",
+    "replay": "experiments/qwen-ppo-consistency/1796723097/replay/vllm/case-004.json",
+    "sha256": [
+      "f8ba5ad2594ec29934e21288278775164ee0131b570311107cdcbde859fddd78",
+      "5bbf6b1504cfe1b3538992096e54ba90d9814eb7a6152f044a827949206ba244"
+    ],
+    "config": {
+      "batch": 1,
+      "prompt_tokens": 512,
+      "response_tokens": 64,
+      "seed": 11
+    },
+    "summary": {
+      "tokens": 64,
+      "sequences": 1,
+      "mean_absolute_logprob_difference": 0.028202004252875668,
+      "median_absolute_logprob_difference": 0.006951265037059784,
+      "p95_absolute_logprob_difference": 0.09785182476043697,
+      "p99_absolute_logprob_difference": 0.25313268363475794,
+      "max_absolute_logprob_difference": 0.2651934027671814,
+      "ratio_percentiles": {
+        "0": 0.7670575845697348,
+        "1": 0.776397971570012,
+        "5": 0.910950477492243,
+        "50": 0.9999996431871023,
+        "95": 1.0717945700455143,
+        "99": 1.0927187416448032,
+        "100": 1.0945882711246466
+      },
+      "fraction_outside_ppo_bounds": 0.03125,
+      "sequence_logprob_differences": [
+        -0.2671117078498355
+      ],
+      "sampled_reverse_kl_estimate": 0.00417362043515368,
+      "full_distribution_kl": null,
+      "kl_note": "A sampled log-ratio mean is not a full-distribution KL and can be negative in finite samples."
+    }
+  },
+  {
+    "source": "experiments/qwen-ppo-consistency/1796723097/vllm/case-005.json",
+    "replay": "experiments/qwen-ppo-consistency/1796723097/replay/vllm/case-005.json",
+    "sha256": [
+      "0e8bfd004ac7cc8b14de8737d4cf74c471d3bc583f215b34743260983f6440af",
+      "9d935426400c316ba5e9e7975dca33003c198145acc3c15d81447ca57db06380"
+    ],
+    "config": {
+      "batch": 1,
+      "prompt_tokens": 512,
+      "response_tokens": 64,
+      "seed": 22
+    },
+    "summary": {
+      "tokens": 64,
+      "sequences": 1,
+      "mean_absolute_logprob_difference": 0.017052502737904263,
+      "median_absolute_logprob_difference": 0.0014587044715881348,
+      "p95_absolute_logprob_difference": 0.0706369161605835,
+      "p99_absolute_logprob_difference": 0.1328750085830686,
+      "max_absolute_logprob_difference": 0.19226765632629395,
+      "ratio_percentiles": {
+        "0": 0.9066546951832049,
+        "1": 0.9224866340255182,
+        "5": 0.9642730951793214,
+        "50": 1.0000017284834577,
+        "95": 1.0617080416016291,
+        "99": 1.135230455144496,
+        "100": 1.2119948716500053
+      },
+      "fraction_outside_ppo_bounds": 0.015625,
+      "sequence_logprob_differences": [
+        0.19793247486586552
+      ],
+      "sampled_reverse_kl_estimate": -0.0030926949197791487,
+      "full_distribution_kl": null,
+      "kl_note": "A sampled log-ratio mean is not a full-distribution KL and can be negative in finite samples."
+    }
+  },
+  {
+    "source": "experiments/qwen-ppo-consistency/1796723097/vllm/case-006.json",
+    "replay": "experiments/qwen-ppo-consistency/1796723097/replay/vllm/case-006.json",
+    "sha256": [
+      "c19a7fed51193d1e7d7efcdc52bc3a8fde17cf8f3055e9d8e3c858a3b9841040",
+      "893163752e8e7afa160bcb3c54fd88be667fff14e5a84583fcc2e91ecc960dca"
+    ],
+    "config": {
+      "batch": 4,
+      "prompt_tokens": 64,
+      "response_tokens": 8,
+      "seed": 11
+    },
+    "summary": {
+      "tokens": 32,
+      "sequences": 4,
+      "mean_absolute_logprob_difference": 0.06614573795741308,
+      "median_absolute_logprob_difference": 0.00969906896352768,
+      "p95_absolute_logprob_difference": 0.28343561887741087,
+      "p99_absolute_logprob_difference": 0.38258759260177627,
+      "max_absolute_logprob_difference": 0.42035865783691406,
+      "ratio_percentiles": {
+        "0": 0.6568112070786135,
+        "1": 0.6895879854097814,
+        "5": 0.7803194511212694,
+        "50": 0.99847406136899,
+        "95": 1.1637209142648155,
+        "99": 1.319640367586002,
+        "100": 1.3478577927292008
+      },
+      "fraction_outside_ppo_bounds": 0.15625,
+      "sequence_logprob_differences": [
+        0.2807738734409213,
+        -0.7273068535141647,
+        0.1600750278448686,
+        -0.17616398306563497
+      ],
+      "sampled_reverse_kl_estimate": 0.014456935477937805,
+      "full_distribution_kl": null,
+      "kl_note": "A sampled log-ratio mean is not a full-distribution KL and can be negative in finite samples."
+    }
+  },
+  {
+    "source": "experiments/qwen-ppo-consistency/1796723097/vllm/case-007.json",
+    "replay": "experiments/qwen-ppo-consistency/1796723097/replay/vllm/case-007.json",
+    "sha256": [
+      "2eccd4af0b2a7e8fc8587df8c54fb964523ee221c22a553531417a9c69709f87",
+      "43fbad9e87b3ffcca97328ebd0c228e7bcdd43fe10f65fdab6003d7a9adffafa"
+    ],
+    "config": {
+      "batch": 4,
+      "prompt_tokens": 64,
+      "response_tokens": 8,
+      "seed": 22
+    },
+    "summary": {
+      "tokens": 32,
+      "sequences": 4,
+      "mean_absolute_logprob_difference": 0.030487885800539516,
+      "median_absolute_logprob_difference": 0.005286186933517456,
+      "p95_absolute_logprob_difference": 0.10141354799270627,
+      "p99_absolute_logprob_difference": 0.19551012516021743,
+      "max_absolute_logprob_difference": 0.22890329360961914,
+      "ratio_percentiles": {
+        "0": 0.9182935040194345,
+        "1": 0.920760856610112,
+        "5": 0.9386031867946213,
+        "50": 0.99847406136899,
+        "95": 1.1023305027982522,
+        "99": 1.2174200057409053,
+        "100": 1.2572204518789933
+      },
+      "fraction_outside_ppo_bounds": 0.03125,
+      "sequence_logprob_differences": [
+        0.06294070463627577,
+        0.09231746615841985,
+        0.2552213934250176,
+        -0.08464801264926791
+      ],
+      "sampled_reverse_kl_estimate": -0.010182235986576416,
+      "full_distribution_kl": null,
+      "kl_note": "A sampled log-ratio mean is not a full-distribution KL and can be negative in finite samples."
+    }
+  },
+  {
+    "source": "experiments/qwen-ppo-consistency/1796723097/vllm/case-008.json",
+    "replay": "experiments/qwen-ppo-consistency/1796723097/replay/vllm/case-008.json",
+    "sha256": [
+      "37503f17fb2075b5b60fda8cc527006fec4f5368fd613e9b8a2229b6abd7f841",
+      "0b29acb605ae72e4cb93835cfc6d65d0850ebc2b3616e4e1a69f21bbb0cce99d"
+    ],
+    "config": {
+      "batch": 4,
+      "prompt_tokens": 256,
+      "response_tokens": 30,
+      "seed": 11
+    },
+    "summary": {
+      "tokens": 120,
+      "sequences": 4,
+      "mean_absolute_logprob_difference": 0.09205319320538603,
+      "median_absolute_logprob_difference": 0.016970708966255188,
+      "p95_absolute_logprob_difference": 0.36946776993572694,
+      "p99_absolute_logprob_difference": 0.7511038613319403,
+      "max_absolute_logprob_difference": 1.9470250606536865,
+      "ratio_percentiles": {
+        "0": 0.1426979585263785,
+        "1": 0.4807138575146672,
+        "5": 0.7537607469572156,
+        "50": 1.0,
+        "95": 1.2231149503941692,
+        "99": 1.534147782337057,
+        "100": 1.7186186092255145
+      },
+      "fraction_outside_ppo_bounds": 0.15833333333333333,
+      "sequence_logprob_differences": [
+        0.007058637977024773,
+        -0.9998120707459748,
+        -2.541750853975749,
+        0.8872008213074878
+      ],
+      "sampled_reverse_kl_estimate": 0.022060862211976763,
+      "full_distribution_kl": null,
+      "kl_note": "A sampled log-ratio mean is not a full-distribution KL and can be negative in finite samples."
+    }
+  },
+  {
+    "source": "experiments/qwen-ppo-consistency/1796723097/vllm/case-009.json",
+    "replay": "experiments/qwen-ppo-consistency/1796723097/replay/vllm/case-009.json",
+    "sha256": [
+      "37f5963932f835a0f025eac95c0d63ba330cdfa6bd6095500b3109bd3b8c633d",
+      "03694369e4e094715902638e87fda6326811965ba426d875ba43203afb71cf52"
+    ],
+    "config": {
+      "batch": 4,
+      "prompt_tokens": 256,
+      "response_tokens": 30,
+      "seed": 22
+    },
+    "summary": {
+      "tokens": 120,
+      "sequences": 4,
+      "mean_absolute_logprob_difference": 0.08301077959550346,
+      "median_absolute_logprob_difference": 0.0002325867535546422,
+      "p95_absolute_logprob_difference": 0.3360424680635333,
+      "p99_absolute_logprob_difference": 1.5165542995929724,
+      "max_absolute_logprob_difference": 2.805790901184082,
+      "ratio_percentiles": {
+        "0": 0.06045893521486637,
+        "1": 0.30444948613945166,
+        "5": 0.7585862405597926,
+        "50": 0.999999880790746,
+        "95": 1.084593244823272,
+        "99": 1.3406276070105108,
+        "100": 3.7856831102587063
+      },
+      "fraction_outside_ppo_bounds": 0.1,
+      "sequence_logprob_differences": [
+        -3.4056615527658565,
+        1.3769674822069646,
+        -2.2663976739154137,
+        -0.4689542059933558
+      ],
+      "sampled_reverse_kl_estimate": 0.03970038292056385,
+      "full_distribution_kl": null,
+      "kl_note": "A sampled log-ratio mean is not a full-distribution KL and can be negative in finite samples."
+    }
+  },
+  {
+    "source": "experiments/qwen-ppo-consistency/1796723097/vllm/case-010.json",
+    "replay": "experiments/qwen-ppo-consistency/1796723097/replay/vllm/case-010.json",
+    "sha256": [
+      "3c8c25d37bd4f58d1373d4ff0ebb447752d342aed1e2a2421a726b335b4a6edd",
+      "113c1f1c67cb48d8795bb5d861a7862faab0bb237c264f10f190d7b1468c8c64"
+    ],
+    "config": {
+      "batch": 4,
+      "prompt_tokens": 512,
+      "response_tokens": 64,
+      "seed": 11
+    },
+    "summary": {
+      "tokens": 256,
+      "sequences": 4,
+      "mean_absolute_logprob_difference": 0.03878532188467476,
+      "median_absolute_logprob_difference": 0.004077807068824768,
+      "p95_absolute_logprob_difference": 0.1598166525363922,
+      "p99_absolute_logprob_difference": 0.2904429316520679,
+      "max_absolute_logprob_difference": 1.4423418045043945,
+      "ratio_percentiles": {
+        "0": 0.23637356934443424,
+        "1": 0.8092372246479949,
+        "5": 0.8936186996540307,
+        "50": 0.9999994933609893,
+        "95": 1.094886464768105,
+        "99": 1.1833118983775328,
+        "100": 2.4789088815034925
+      },
+      "fraction_outside_ppo_bounds": 0.01953125,
+      "sequence_logprob_differences": [
+        1.0558621615709853,
+        -0.052403218443487276,
+        -1.4727747793549497,
+        -0.32319665668956077
+      ],
+      "sampled_reverse_kl_estimate": 0.0030957519254570798,
+      "full_distribution_kl": null,
+      "kl_note": "A sampled log-ratio mean is not a full-distribution KL and can be negative in finite samples."
+    }
+  },
+  {
+    "source": "experiments/qwen-ppo-consistency/1796723097/vllm/case-011.json",
+    "replay": "experiments/qwen-ppo-consistency/1796723097/replay/vllm/case-011.json",
+    "sha256": [
+      "782563179fd180b53e7f4598d7fdec61e91bf310f1c1e123dc48c0dba1b5c715",
+      "8a63186b3eebe01437905b4ce0b420b846ce93e9dac2d3db7a1ba0ebd34ee175"
+    ],
+    "config": {
+      "batch": 4,
+      "prompt_tokens": 512,
+      "response_tokens": 64,
+      "seed": 22
+    },
+    "summary": {
+      "tokens": 256,
+      "sequences": 4,
+      "mean_absolute_logprob_difference": 0.03628377362719526,
+      "median_absolute_logprob_difference": 0.006362535059452057,
+      "p95_absolute_logprob_difference": 0.13580705225467682,
+      "p99_absolute_logprob_difference": 0.5094203084707248,
+      "max_absolute_logprob_difference": 0.9078184962272644,
+      "ratio_percentiles": {
+        "0": 0.5004028502289645,
+        "1": 0.6878611361791236,
+        "5": 0.9157767807641062,
+        "50": 0.9999992847520218,
+        "95": 1.0987832733468816,
+        "99": 1.1722560784793765,
+        "100": 2.4789088815034925
+      },
+      "fraction_outside_ppo_bounds": 0.0234375,
+      "sequence_logprob_differences": [
+        0.7212112688025627,
+        -0.6372042111138398,
+        -0.5495432985821935,
+        0.09089248372401926
+      ],
+      "sampled_reverse_kl_estimate": 0.0014634521764431696,
+      "full_distribution_kl": null,
+      "kl_note": "A sampled log-ratio mean is not a full-distribution KL and can be negative in finite samples."
+    }
+  }
+]

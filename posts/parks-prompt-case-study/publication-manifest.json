@@ -1,0 +1,21 @@
+{
+  "source_article": "PARKS_CASE_STUDY.md",
+  "source_sha256": "e46d81cf29f3c97c7fe564031f0c94a9ecd58df6769214d455ea1a8c02a09217",
+  "published_article_sha256": "bea6c85f54a8d86e99fe139c241eaf59d3adb569317588b22f9bb5912d2d24bd",
+  "editorial_scope": "Retains the revised token examples and all measurements; removes duplicated introduction and PPO discussion per author instruction.",
+  "comparisons": {
+    "candidate_score_pairs": 16,
+    "full_distribution_pairs": 12,
+    "unmatched_rows_per_full_distribution_arm": 4,
+    "transformers_replay_tokens": 16
+  },
+  "data_files": {
+    "focal-results.json": "a0f234c850e86dd7eaa917fa81d1086038128431635b5cc8cb8e6c4d5b61d527",
+    "job-index.json": "2038ff440829ae13baa713ce493485489f18e7d0f081a71c66648ccd9ad0ad0a",
+    "responses.jsonl": "03114a1804edb4e920140162c47bf5a774fe779da834c7a65e44558363c54499",
+    "16-candidate-token-comparisons.txt": "df54faf2f7d06c654203a3fb7c4b7bb58fb71cda1c3c9a299ed6edf4caba58c5",
+    "case-index.json": "58b31c0bb130f108cfd774509377c18fc76d56ec1139987cd2e2af3d1bcd8def",
+    "12-full-distribution-comparisons.txt": "621d1d1cfecb24ad8cfbd75f4a9b308694e01f918f4a0453cfd8d5203a4d8df3",
+    "hf-row-layout.json": "c8c1aaa262a39f8d9f3c2c32b41a5bae141d4eb4c0ae70df9cb7c0e408420cbc"
+  }
+}
