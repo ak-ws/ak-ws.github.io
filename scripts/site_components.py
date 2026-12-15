@@ -33,21 +33,11 @@ def stylesheet_url(filename):
     return f"/assets/{filename}?v={version}"
 
 
-def site_navigation(active="professional"):
-    if active not in ("professional", "personal"):
-        raise ValueError("Unknown writing section")
-    links = "".join(
-        f'<a href="{url}"' + (' aria-current="true"' if key == active else '') + f'>{label}</a>'
-        for key, label, url in (
-            ("professional", "Professional", "/"),
-            ("personal", "Personal", "/personal/"),
-        )
-    )
+def site_navigation():
     return (
         '<a class="skip" href="#main">Skip to content</a>'
         '<div class="shell"><nav class="nav" aria-label="Main">'
-        '<a class="name" href="/">Alok Kothari</a>'
-        f'<div class="links" aria-label="Writing sections">{links}</div></nav></div>'
+        '<a class="name" href="/">Alok Kothari</a></nav></div>'
     )
 
 
